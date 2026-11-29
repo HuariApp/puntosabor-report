@@ -1422,7 +1422,26 @@ TBS-06 se posiciona al final porque requiere que EXP-04 concluya y sus hallazgos
 
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
-#### 8.3.3.1. To-Be Sprint Backlogs
+## 8.3.3.1. To-Be Sprint Backlogs
+
+El Sprint To-Be organiza las historias de usuario derivadas del proceso de experimentación definido en las secciones 8.1 y 8.2. Cada historia corresponde a una mejora validada o propuesta a partir de los experimentos EXP-01 a EXP-05, orientadas a optimizar la experiencia de búsqueda, registro, confianza en la información y comprensión de membresías dentro de PuntoSabor.
+
+El objetivo principal de este sprint es implementar las mejoras funcionales derivadas de los experimentos To-Be, habilitando filtros de búsqueda accesibles, un flujo de registro simplificado, indicadores de confianza en perfiles y reseñas, y una presentación comparativa de planes de membresía que facilite la decisión de los propietarios.
+
+**Tablero Trello Sprint To-Be:** (https://trello.com/invite/b/6b0ca98cb94c8311e1e4b85f/ATTI0f438a82e824db2d36776752b86861a51D088575/puntosabor-sprint-to-be)
+
+<img src="./assets/PuntoSaborSprintTobe.png" alt="PuntoSaborSprintTobe">
+
+| Sprint # | Id | User Story | Id | Task | Descripción | Estimación (Horas) | Responsable | Estado |
+|---|---|---|---|---|---|---|---|---|
+| Sprint To-Be | TBS-01 | Accesos rápidos a filtros de búsqueda destacados | T-01 | Agregar chips de filtro por categoría y precio en parte superior de results.view.vue | Implementar accesos rápidos de filtro visibles al cargar la vista de resultados, antes de la lista de huariques | 4 | Razuri Alvarez, Matias Francesco | Done |
+| Sprint To-Be | TBS-02 | Búsqueda con filtros combinados desde la vista principal | T-02 | Implementar filtrado simultáneo por categoría y precio en results.view.vue | Habilitar selección múltiple de filtros que actualice los resultados en tiempo real sin recargar la página | 5 | Razuri Alvarez, Matias Francesco | Done |
+| Sprint To-Be | TBS-03 | Visualización de fecha de última actualización en el perfil | T-03 | Consumir campo UpdatedAt del backend y mostrarlo en la vista de detalle del huarique | Mostrar texto "Actualizado el [fecha]" junto a la información comercial del perfil, con advertencia visual si supera 90 días | 3 | Montalvan Palomino, Bruno Rodolfo | Done |
+| Sprint To-Be | TBS-04 | Formulario de registro de huarique en pasos esenciales | T-04 | Rediseñar huarique-form.vue con estructura de 3 pasos separados | Paso 1: nombre, categoría y dirección. Paso 2: horario, precio promedio y descripción. Paso 3: foto. Con validación por paso y botones Siguiente/Anterior | 6 | Contreras Rojas, Cesar Jair | Done |
+| Sprint To-Be | TBS-05 | Guardado parcial del registro entre pasos | T-05 | Implementar persistencia de progreso del formulario en localStorage | Guardar automáticamente los datos ingresados al completar cada paso y recuperarlos si el usuario retoma el proceso en otra sesión | 4 | Contreras Rojas, Cesar Jair | Done |
+| Sprint To-Be | TBS-06 | Indicadores de autenticidad en reseñas | T-06 | Completar review-card.vue mostrando foto, fecha de visita y nombre del autor | Implementar la tarjeta de reseña con todos los indicadores de autenticidad organizados visualmente | 4 | Delgado Carrasco, Schneider | Done |
+| Sprint To-Be | TBS-07 | Vista comparativa simplificada de planes de membresía | T-07 | Validar y ajustar plans.view.vue con columnas comparativas completas | Verificar que los tres planes muestren precio, beneficios y condiciones en columnas paralelas con el mismo conjunto de criterios | 3 | Lopez Goitia, Carlos Alberto | Done |
+| Sprint To-Be | TBS-08 | Etiqueta de plan recomendado en la comparación de membresías | T-08 | Verificar badge "Popular" en plan Premium dentro de plans.view.vue | Confirmar que la etiqueta visual de plan recomendado es visible y no oculta información relevante del plan | 2 | Lopez Goitia, Carlos Alberto | Done |
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
@@ -1438,9 +1457,115 @@ TBS-06 se posiciona al final porque requiere que EXP-04 concluya y sus hallazgos
 
 ### 8.3.4. To-Be Validation Interviews
 
-#### 8.3.4.1. Diseño de Entrevistas
+### 8.3.4.1. Diseño de Entrevistas
 
-#### 8.3.4.2. Registro de Entrevistas
+Para las entrevistas de validación To-Be de PuntoSabor, se diseñó una guía orientada a evaluar específicamente las nuevas funcionalidades derivadas de los experimentos EXP-01 a EXP-05: los filtros de búsqueda destacados, el formulario de registro en pasos, los indicadores de actualización en perfiles, los indicadores de autenticidad en reseñas y la presentación comparativa de planes de membresía.
+
+#### Segmento 1: Explorador gastronómico
+
+1. Al ver los accesos rápidos de filtro por categoría y precio en la parte superior de los resultados, ¿te resultó más fácil encontrar el huarique que buscabas? ¿Por qué?
+2. ¿Pudiste aplicar varios filtros al mismo tiempo sin confusión? ¿Qué tan intuitivo te pareció el proceso?
+3. Al ver la fecha de última actualización en el perfil de un huarique, ¿eso cambió tu percepción sobre la confiabilidad de la información mostrada?
+4. ¿Qué elementos de las reseñas (foto del plato, fecha de visita, nombre del autor) te generaron mayor confianza para decidir visitar un local?
+5. ¿Faltó algún indicador o señal en las reseñas que te hubiera ayudado a confiar más en ellas?
+6. Con los nuevos filtros y la información actualizada de los perfiles, ¿usarías PuntoSabor con mayor frecuencia que antes? ¿En qué situaciones?
+7. ¿Qué mejorarías de las funcionalidades que acabas de ver?
+
+---
+
+#### Segmento 2: Dueño o administrador de huarique
+
+1. Al completar el registro de tu huarique en tres pasos separados, ¿sentiste que el proceso era más manejable que un formulario largo en una sola pantalla?
+2. ¿Hubo algún paso del formulario que te generó confusión o que consideraste innecesario?
+3. Si tuvieras que cerrar la app a mitad del registro y retomarlo después, ¿te da confianza saber que el progreso se guarda automáticamente?
+4. Al ver la comparación de los planes Basic, Premium y Exclusive en columnas paralelas, ¿quedaron claras las diferencias entre ellos?
+5. La etiqueta "Más popular" sobre el plan Premium, ¿te orientó en la decisión o te generó desconfianza?
+6. ¿Qué información adicional necesitarías ver en la comparación de planes antes de decidir contratar uno?
+7. Con las mejoras vistas hoy, ¿estarías más dispuesto a registrar tu negocio en PuntoSabor que antes? ¿Por qué?
+
+---
+
+### 8.3.4.2. Registro de Entrevistas
+
+A continuación se presentan los registros de las entrevistas de validación To-Be realizadas con representantes de ambos segmentos, donde se evaluaron las nuevas funcionalidades derivadas de los experimentos planificados.
+
+#### Registro de Entrevistas - Segmento 1: Explorador Gastronómico
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
+
+---
+
+#### Registro de Entrevistas - Segmento 2: Dueño o administrador de huarique
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
 
 ## 8.4. Experiment Aftermath & Analysis
 
