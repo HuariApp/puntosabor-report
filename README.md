@@ -1469,6 +1469,36 @@ No obstante, se verificó su disponibilidad continua y la correcta redirección 
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
+El backend de PuntoSabor se mantiene desarrollado en .NET 8 / C#, desplegado en Railway (contenedor Docker + MySQL 8), sin cambios de infraestructura respecto a la versión As-Is documentada en la sección 5.2.6.
+
+Al revisar el Sprint To-Be (8.3.3.1), se identificó que la mayoría de las historias de usuario (TBS-01, TBS-02, TBS-04, TBS-05, TBS-06, TBS-07, TBS-08) se resolvieron consumiendo los servicios RESTful que ya existían, sin requerir nuevos endpoints ni cambios de contrato. La única historia con impacto directo en el backend fue TBS-03 (visualización de la fecha de última actualización del perfil de un huarique), que exigía que el campo updatedAt del recurso Huarique reflejara correctamente cada edición.
+
+**Hallazgo y corrección**
+
+Durante la verificación de esta historia se encontró que el método PatchAsync de HuariqueRepository.cs actualizaba todos los campos editables del huarique, pero nunca asignaba un nuevo valor a UpdatedAt. Como consecuencia, el endpoint GET /huariques/{id} seguía devolviendo updatedAt: null incluso después de que un propietario editara su establecimiento, lo que habría impedido cumplir el criterio de aceptación de TBS-03.
+
+Se corrigió agregando la asignación huarique.UpdatedAt = DateTime.UtcNow; al final de PatchAsync, siguiendo el mismo patrón ya utilizado en otros controladores del sistema (PromosController, NotificationsController). El cambio se cubrió con un nuevo test de integración (TBS03_ActualizarHuarique_DebeRefrescarUpdatedAt), que verifica que un huarique creado con UpdatedAt nulo recibe un valor real tras aplicar un patch, ejecutándose junto con la suite existente de 34 pruebas sin fallos (35/35 superadas).
+
+El fix fue desarrollado en la rama feature/to-be-updatedat-evidence e integrado a main mediante el Pull Request #7 (fix: set UpdatedAt when a huarique is patched (TBS-03)), repositorio HuariApp/PuntoSabor-Backend.
+
+**Verificación del contrato de los endpoints relacionados**
+
+Se confirmó, revisando el historial de commits y mediante pruebas directas contra el backend desplegado, que los endpoints de Huariques, Reviews y Plans mantienen exactamente la misma forma de respuesta documentada en la sección 5.2.6:
+
+| Servicio | Endpoint verificado | Resultado |
+| --- | --- | --- |
+| Huariques | GET /huariques/{id} | Sin cambios de contrato; campo updatedAt ahora se actualiza correctamente tras un patch |
+| Reviews | GET /reviews | Sin cambios de contrato (huariqueId, userId, rating, comment, createdAtReview, etc.) |
+| Plans | GET /plans | Sin cambios de contrato (id, name, price) |
+
+La lógica de advertencia visual que indica si la información tiene más de 90 días sin actualizarse (criterio de aceptación de TBS-03) se implementa en el frontend, comparando el campo updatedAt ya corregido contra la fecha actual; el backend no requiere lógica adicional para esto.
+
+**Evidencia de despliegue:**
+
+- Backend público: https://puntosabor-backend-production-89109c42.up.railway.app
+- Swagger/OpenAPI: https://puntosabor-backend-production-89109c42.up.railway.app/swagger
+- Repositorio: https://github.com/HuariApp/PuntoSabor-Backend
+
 #### 8.3.3.6. Team Collaboration Insights
 
 ### Matriz de Evaluación Ética y de Impacto
@@ -1602,6 +1632,16 @@ A continuación se presentan los registros de las entrevistas de validación To-
 ### 8.6.2. Resumen usando Gees FrameWork
 
 ## Conclusiones
+
+La aplicación del enfoque Experiment-Driven Product Development sobre PuntoSabor permitió transformar las incertidumbres identificadas durante la etapa As-Is en un conjunto priorizado de preguntas experimentales, hipótesis contrastables y, finalmente, en ocho historias de usuario To-Be (TBS-01 a TBS-08) implementadas durante el Sprint To-Be.
+
+De los cinco experimentos diseñados (EXP-01 a EXP-05), cuatro correspondieron a hipótesis de tipo Belief-led orientadas a mejorar el descubrimiento de huariques, la confianza en la información comercial, el registro de establecimientos y la comprensión de los planes de membresía, mientras que EXP-04 tuvo un enfoque exploratorio centrado en comprender qué señales generan credibilidad en las reseñas de los usuarios.
+
+La implementación de las mejoras derivadas de estos experimentos no requirió modificar la arquitectura del backend ni el contrato de sus servicios RESTful, documentados en la sección 5.2.6, salvo por la corrección de un error funcional en la actualización del campo updatedAt del recurso Huarique, necesario para sustentar la historia TBS-03. Esto confirma que la arquitectura REST definida desde el As-Is resultó suficientemente flexible para soportar las mejoras planteadas sin necesidad de rediseño.
+
+Las entrevistas de validación To-Be (sección 8.3.4) permitirán contrastar si las mejoras percibidas por ambos segmentos objetivo, exploradores gastronómicos y dueños de huariques, corresponden efectivamente con los umbrales definidos en las hipótesis de la sección 8.2.1. Los resultados obtenidos deberán documentarse en la sección 8.4 para actualizar el Question Backlog y orientar futuras iteraciones del producto.
+
+Como recomendación, se sugiere priorizar en una próxima iteración la formalización de los hallazgos cualitativos de EXP-04, actualmente sin hipótesis formal, de modo que puedan convertirse en una historia de usuario medible dentro del Product Backlog, y reforzar la cobertura de pruebas automatizadas del backend ante cambios futuros en los recursos consumidos por el frontend, dado que el hallazgo de esta sección demuestra que un contrato de API aparentemente estable puede ocultar errores funcionales no cubiertos por pruebas unitarias previas.
 
 ## Bibliografía
 
