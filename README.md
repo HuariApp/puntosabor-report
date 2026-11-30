@@ -1467,6 +1467,186 @@ No obstante, se verificó su disponibilidad continua y la correcta redirección 
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
+
+La aplicación móvil de PuntoSabor se encuentra desarrollada en Kotlin mediante Android Studio y Jetpack Compose. Está orientada principalmente al segmento de propietarios de huariques, permitiéndoles gestionar sus establecimientos, promociones y suscripciones desde un dispositivo móvil.
+
+Durante la etapa To-Be se realizaron mejoras en la conexión con el backend, la validación del formulario de registro de establecimientos y la organización de la lógica de negocio. Estas mejoras complementan el objetivo del experimento EXP-03, relacionado con la facilidad del registro de huariques, al prevenir errores durante el ingreso de información.
+
+**Repositorio de la aplicación móvil:**  
+https://github.com/HuariApp/PuntoSabor-App
+
+**Rama de implementación:** `feature/to-be-mobile`
+
+**Entorno de desarrollo y pruebas:**
+
+| Componente | Tecnología utilizada |
+|---|---|
+| Lenguaje de programación | Kotlin |
+| Entorno de desarrollo | Android Studio |
+| Interfaz de usuario | Jetpack Compose |
+| Comunicación con la API | Retrofit y OkHttp |
+| Backend | Railway |
+| Automatización de compilación | Gradle |
+| Pruebas unitarias | JUnit |
+| Dispositivo de pruebas | Emulador Pixel 5 |
+| Control de versiones | Git y GitHub |
+
+**a) Estado inicial y conexión con el backend**
+
+Inicialmente, se realizó la compilación e instalación de la aplicación móvil en un emulador Android. Durante las primeras pruebas se identificó que la aplicación utilizaba una dirección antigua del backend, lo cual impedía completar el registro de usuarios.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/01-mobile-estado-inicial-login.png" alt="Estado inicial de la aplicación móvil" width="800px">
+  <p><em>Figura 8.X: Ejecución inicial de la aplicación móvil PuntoSabor en Android Studio.</em></p>
+</div>
+
+Para solucionar este inconveniente, se actualizó la constante BASE_URL del archivo ApiClient.kt con la dirección vigente del backend desplegado en Railway. Asimismo, se verificó la disponibilidad de la API mediante Swagger.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/02-backend-railway-swagger.png" alt="Backend desplegado en Railway" width="800px">
+  <p><em>Figura 8.X: Verificación del backend de PuntoSabor mediante Swagger.</em></p>
+</div>
+
+Después de realizar el cambio, se recompiló la aplicación y se comprobó el acceso al panel de propietario de huariques.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/03-mobile-backend-conexion-exitosa.png" alt="Conexión exitosa con el backend" width="800px">
+  <p><em>Figura 8.X: Acceso al panel de propietario después de actualizar la conexión con el backend.</em></p>
+</div>
+
+**b) Mejoras en la validación del registro de huariques**
+
+Como parte de la evolución de la aplicación móvil, se revisó el formulario de creación y edición de establecimientos. Se identificó que la versión inicial únicamente verificaba los campos obligatorios de nombre, categoría y distrito.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/04-mobile-validacion-nombre-obligatorio.png" alt="Validación inicial del nombre" width="280px">
+  <p><em>Figura 8.X: Validación existente del campo obligatorio de nombre del establecimiento.</em></p>
+</div>
+
+A partir de esta revisión, se incorporaron nuevas reglas de validación para evitar el envío de información incorrecta al backend.
+
+| Campo | Mejora implementada |
+|---|---|
+| Precio promedio | Rechazo de valores negativos y no numéricos. |
+| Teléfono | Verificación del formato y longitud del número telefónico. |
+| Hora de apertura | Validación del formato HH:mm y rango horario. |
+| Hora de cierre | Validación del formato HH:mm y rango horario. |
+| Servicios disponibles | Verificación de al menos un servicio activo. |
+| Guardado del formulario | Protección contra solicitudes repetidas durante el procesamiento. |
+
+Las siguientes evidencias muestran el comportamiento de la aplicación frente a datos incorrectos ingresados durante las pruebas manuales.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/05-mobile-validacion-precio-negativo.png" alt="Validación de precio negativo" width="250px">
+  <img src="./assets/to-be-mobile/06-mobile-validacion-precio-invalido.png" alt="Validación de precio no numérico" width="250px">
+  <p><em>Figura 8.X: Validación de valores negativos y no numéricos en el precio promedio.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/07-mobile-validacion-telefono.png" alt="Validación de teléfono" width="280px">
+  <p><em>Figura 8.X: Mensaje de error generado al ingresar un número telefónico inválido.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/08-mobile-validacion-hora-apertura.png" alt="Validación de apertura" width="250px">
+  <img src="./assets/to-be-mobile/09-mobile-validacion-hora-cierre.png" alt="Validación de cierre" width="250px">
+  <p><em>Figura 8.X: Validación de los horarios de apertura y cierre del establecimiento.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/10-mobile-validacion-servicios.png" alt="Validación de servicios disponibles" width="280px">
+  <p><em>Figura 8.X: Restricción del registro cuando no se selecciona ningún servicio disponible.</em></p>
+</div>
+
+**c) Refactorización y organización del código**
+
+Para mejorar la mantenibilidad de la aplicación, las reglas de validación fueron centralizadas en un componente independiente denominado HuariqueValidator.kt.
+
+Este componente es utilizado tanto por la interfaz gráfica como por el ViewModel, evitando la duplicación de reglas y facilitando la ejecución de pruebas unitarias.
+
+| Archivo | Responsabilidad |
+|---|---|
+| ApiClient.kt | Configuración de la conexión con el backend. |
+| CreateEditHuariqueScreen.kt | Presentación del formulario y mensajes de validación. |
+| CreateEditHuariqueViewModel.kt | Validación previa al guardado y control de solicitudes. |
+| HuariqueValidator.kt | Centralización de las reglas de validación. |
+| HuariqueValidatorTest.kt | Pruebas unitarias de las reglas implementadas. |
+| .gitignore | Exclusión de registros de errores de la JVM. |
+| README.md | Documentación de las mejoras y ejecución de pruebas. |
+
+**d) Pruebas automatizadas**
+
+Se implementaron 12 nuevas pruebas unitarias utilizando JUnit, con la finalidad de verificar el comportamiento de las reglas de validación de manera independiente, sin realizar solicitudes al backend de producción.
+
+Las pruebas fueron ejecutadas mediante el siguiente comando de Gradle:
+
+`.\gradlew.bat :app:testDebugUnitTest`
+
+| Indicador | Resultado |
+|---|---:|
+| Pruebas unitarias nuevas | 12 |
+| Pruebas unitarias existentes | 1 |
+| Total de pruebas ejecutadas | 13 |
+| Pruebas aprobadas | 13 |
+| Pruebas fallidas | 0 |
+| Pruebas omitidas | 0 |
+| Porcentaje de éxito | 100% |
+| Duración total reportada | 1.832 segundos |
+
+<div align="center">
+  <img src="./assets/to-be-mobile/11-mobile-pruebas-unitarias-junit.png" alt="Resultados de las pruebas unitarias" width="800px">
+  <p><em>Figura 8.X: Reporte general de ejecución de pruebas unitarias mediante Gradle y JUnit.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/12-mobile-detalle-pruebas-unitarias.png" alt="Detalle de las pruebas unitarias" width="800px">
+  <p><em>Figura 8.X: Resultados individuales de las pruebas implementadas en HuariqueValidatorTest.</em></p>
+</div>
+
+Los resultados permiten comprobar que las reglas evaluadas funcionan correctamente. Sin embargo, estas pruebas no sustituyen la evaluación de usabilidad con propietarios ni la medición de las métricas de negocio planteadas en el experimento EXP-03.
+
+**e) Control de versiones e integración de las mejoras**
+
+Las modificaciones fueron desarrolladas en la rama feature/to-be-mobile, registrando cada contribución mediante commits independientes para facilitar la trazabilidad de los cambios.
+
+| Commit | Descripción |
+|---|---|
+| 3ee16fc | fix: update mobile backend Railway URL |
+| ecf37f8 | chore: ignore JVM crash logs |
+| 689e011 | feat: improve huarique form input validation |
+| db8fa3d | refactor: centralize huarique validation logic |
+| f0dd25b | test: add unit tests for huarique form validation |
+| 4c7c9ed | docs: document mobile To-Be improvements and unit tests |
+
+Una vez completada la implementación, se creó el Pull Request #1 para integrar los cambios en la rama develop.
+
+**Pull Request:**  
+https://github.com/HuariApp/PuntoSabor-App/pull/1
+
+<div align="center">
+  <img src="./assets/to-be-mobile/13-mobile-pull-request.png" alt="Pull Request de la aplicación móvil" width="800px">
+  <p><em>Figura 8.X: Pull Request correspondiente a las mejoras To-Be de la aplicación móvil.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/14-mobile-commits-evidence.png" alt="Evidencia de commits" width="800px">
+  <p><em>Figura 8.X: Registro de los seis commits realizados y verificación de ausencia de conflictos.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/15-mobile-pull-request-merged.png" alt="Pull Request integrado" width="800px">
+  <p><em>Figura 8.X: Integración exitosa de las mejoras móviles en la rama develop.</em></p>
+</div>
+
+**f) Resultados de la implementación To-Be**
+
+Las mejoras realizadas permitieron restablecer la conexión de la aplicación móvil con el backend, fortalecer la validación de los datos ingresados por los propietarios y mejorar la organización del código mediante componentes reutilizables.
+
+La ejecución satisfactoria de las pruebas manuales y unitarias proporciona evidencia técnica sobre el funcionamiento de las validaciones implementadas. Estos resultados constituyen una mejora complementaria para el proceso de registro de huariques relacionado con EXP-03.
+
+La división del formulario en tres pasos esenciales, el guardado parcial del progreso y la evaluación de las métricas M-05 (Registration Completion Rate) y M-06 (Registration Time) quedan pendientes de implementación o validación experimental, según corresponda.
+
+
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
 El backend de PuntoSabor se mantiene desarrollado en .NET 8 / C#, desplegado en Railway (contenedor Docker + MySQL 8), sin cambios de infraestructura respecto a la versión As-Is documentada en la sección 5.2.6.
