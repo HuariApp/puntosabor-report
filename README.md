@@ -1539,17 +1539,16 @@ A continuación se presentan los registros de las entrevistas de validación To-
 
 #### Registro de Entrevistas - Segmento 1: Explorador Gastronómico
 
-| Campo | Detalle |
+Campo | Detalle |
 | --- | --- |
-| **Nombre entrevistado** | |
-| **Edad** | |
-| **Departamento / Distrito** | |
-| **Inicio del video** | |
-| **Fin del video** | |
-| **Duración** | |
-| **Link del video** | |
-| **Foto entrevista** | |
-| **Resumen** | |
+| **Nombre entrevistado** | Gonzalo Ríos |
+| **Edad** | 24 años |
+| **Departamento / Distrito** | Lima / Jesús María |
+| **Inicio del video** | 00:00 |
+| **Fin del video** | 06:05 |
+| **Link del video** | https://youtu.be/ngvjDyxurG8 |
+| **Foto entrevista** | <img src="./assets/entrevistas/gonzalorios2.png" alt="gonzalorios2" width="500"/> |
+| **Resumen** | El entrevistado probó la versión final de PuntoSabor y destacó que la aplicación es mucho más pulida, visualmente agradable, fácil de navegar y más desarrollada que las versiones iniciales, lo que lo llevaría a usarla con mayor frecuencia. Sobre los accesos rápidos en la parte superior, considera que tanto el filtro de categoría como el de precio son útiles y sencillos de ubicar, aunque resalta especialmente el de categoría porque suele buscar más por tipo de comida que por presupuesto. Calificó la intuición de la búsqueda combinada de filtros con un 7 sobre 10 pensando en un usuario sin experiencia en apps similares. Asimismo, valoró positivamente visualizar la fecha de última actualización en el perfil del huarique, ya que le da tranquilidad saber que el local sigue operativo y evita ir en vano a sitios cerrados. Respecto a las reseñas, señaló que la foto del plato, la fecha de visita y el nombre del autor funcionan mejor en conjunto que por separado para generar confianza. Como oportunidades de mejora para futuras versiones, sugirió implementar un sistema de verificación de perfiles para asegurar que las opiniones provengan de comensales reales (y no de dueños o empleados haciéndose autopublicidad) e incorporar una vista de mapa satelital (estilo Google Earth) para identificar puntos de referencia físicos y llegar más fácil a zonas desconocidas. |
 
 | Campo | Detalle |
 | --- | --- |
