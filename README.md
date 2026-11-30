@@ -1445,6 +1445,24 @@ El objetivo principal de este sprint es implementar las mejoras funcionales deri
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
+Para la fase de experimentación (**EXP-01** a **EXP-05**), las variables independientes y mejoras funcionales definidas en el *To-Be Sprint Backlog* (`TBS-01` a `TBS-08`) se implementaron directamente sobre los flujos internos de la **Aplicación Web** (búsqueda con filtros, registro en pasos, tarjetas de reseña y comparativa de planes), por lo que la **Landing Page** mantuvo su estructura base validada en la sección **5.2.2** sin requerir cambios visuales ni funcionales adicionales en este ciclo.
+
+No obstante, se verificó su disponibilidad continua y la correcta redirección de los llamados a la acción (*CTAs*) hacia los flujos experimentales de la plataforma web para asegurar la captación de tráfico de ambos segmentos objetivo (*Exploradores Gastronómicos* y *Dueños de Huariques*).
+
+* **Enlace de despliegue activo (Landing Page):** https://huariapp.github.io/PuntoSabor-Landing/
+* **Repositorio de código fuente:** https://github.com/HuariApp/PuntoSabor-Landing.git
+
+| Aspecto evaluado | Estado en fase To-Be | Relación con el Sprint To-Be |
+| :--- | :--- | :--- |
+| **Propuesta de valor y segmentación** | Sin modificaciones estructurales respecto a la versión *As-Is* (5.2.2). | Mantiene el embudo de entrada para ambos segmentos sin introducir variables de confusión externas a `EXP-01`–`EXP-05`. |
+| **Redirección de CTAs principales** | Activa y verificada hacia las vistas de exploración y registro de la Web App. | Dirige a los usuarios hacia los flujos instrumentados en `results.view.vue` (`TBS-01`, `TBS-02`) y `huarique-form.vue` (`TBS-04`, `TBS-05`). |
+| **Instrumentación de analítica** | Scripts de seguimiento activos para medir visitas y clics de entrada al experimento. | Permite contrastar la tasa de ingreso desde la Landing Page frente a la conversión dentro de la aplicación web. |
+
+<div align="center">
+  <img src="./assets/to-be-landing-page.png" alt="Evidencia de Landing Page activa en fase To-Be" width="800px">
+  <p><em>Figura 8.X: Vista de la Landing Page desplegada y verificada como punto de entrada para la ejecución de los experimentos To-Be.</em></p>
+</div>
+
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
