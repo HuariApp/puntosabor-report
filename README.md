@@ -1546,6 +1546,7 @@ Campo | Detalle |
 | **Departamento / Distrito** | Lima / Jesús María |
 | **Inicio del video** | 00:00 |
 | **Fin del video** | 06:05 |
+| **Duración** | 06:05 |
 | **Link del video** | https://youtu.be/ngvjDyxurG8 |
 | **Foto entrevista** | <img src="./assets/entrevistas/gonzalorios2.png" alt="gonzalorios2" width="500"/> |
 | **Resumen** | El entrevistado probó la versión final de PuntoSabor y destacó que la aplicación es mucho más pulida, visualmente agradable, fácil de navegar y más desarrollada que las versiones iniciales, lo que lo llevaría a usarla con mayor frecuencia. Sobre los accesos rápidos en la parte superior, considera que tanto el filtro de categoría como el de precio son útiles y sencillos de ubicar, aunque resalta especialmente el de categoría porque suele buscar más por tipo de comida que por presupuesto. Calificó la intuición de la búsqueda combinada de filtros con un 7 sobre 10 pensando en un usuario sin experiencia en apps similares. Asimismo, valoró positivamente visualizar la fecha de última actualización en el perfil del huarique, ya que le da tranquilidad saber que el local sigue operativo y evita ir en vano a sitios cerrados. Respecto a las reseñas, señaló que la foto del plato, la fecha de visita y el nombre del autor funcionan mejor en conjunto que por separado para generar confianza. Como oportunidades de mejora para futuras versiones, sugirió implementar un sistema de verificación de perfiles para asegurar que las opiniones provengan de comensales reales (y no de dueños o empleados haciéndose autopublicidad) e incorporar una vista de mapa satelital (estilo Google Earth) para identificar puntos de referencia físicos y llegar más fácil a zonas desconocidas. |
@@ -1580,15 +1581,15 @@ Campo | Detalle |
 
 | Campo | Detalle |
 | --- | --- |
-| **Nombre entrevistado** | |
-| **Edad** | |
-| **Departamento / Distrito** | |
-| **Inicio del video** | |
-| **Fin del video** | |
-| **Duración** | |
-| **Link del video** | |
-| **Foto entrevista** | |
-| **Resumen** | |
+| **Nombre entrevistado** | Arnaldo Vargas |
+| **Edad** | 20 |
+| **Departamento / Distrito** | Barranco |
+| **Inicio del video** | 00:00 |
+| **Fin del video** | 04:12 |
+| **Duración** | 04:13 |
+| **Link del video** | https://youtu.be/BcolI7gVQxk |
+| **Foto entrevista** | <img src="./assets/entrevistas/arnaldovargasfoto.png" alt="arnaldovargasfoto" width="500"/>|
+| **Resumen** | El entrevistado, hijo del dueño de un huarique que probó la versión final de PuntoSabor junto a su padre, destacó que completar el registro del restaurante en tres pasos separados resultó mucho más sencillo, claro y manejable que un formulario largo en una sola pantalla, sin campos innecesarios ni pasos confusos, ya que consideró que todos los datos solicitados son útiles para los clientes. Asimismo, valoró positivamente el guardado automático del progreso al cerrar y retomar la aplicación a mitad del registro, señalando que suele hacer ese tipo de pausas y que esa función le genera confianza. Respecto a la comparación de los planes Basic, Premium y Exclusive en columnas paralelas, indicó que las diferencias, los beneficios de cada opción y las mejoras de un nivel superior quedaron bien detallados y claros, mientras que la etiqueta de "más popular" en el plan Premium le transmitió seguridad al mostrar lo que suelen elegir otros negocios al publicar su local. Como oportunidad de mejora, sugirió añadir una breve descripción en cada título dentro de la comparación de planes para aclarar términos poco conocidos y facilitar su comprensión. Finalmente, expresó su disposición a registrar el negocio familiar en PuntoSabor, ya que percibe la aplicación orientada a personas que buscan salirse de la rutina y descubrir nuevos lugares, lo que representa una oportunidad para atraer más clientes interesados en probar su comida. |
 
 | Campo | Detalle |
 | --- | --- |
