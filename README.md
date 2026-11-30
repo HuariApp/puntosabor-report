@@ -1805,6 +1805,99 @@ Campo | Detalle |
 
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
 
+
+El aprendizaje continuo constituye una parte fundamental del desarrollo de PuntoSabor, debido a que permite aprovechar los resultados de la experimentación, las entrevistas de validación y las pruebas técnicas para identificar oportunidades de mejora en la plataforma.
+
+El Learning Workflow permite transformar las observaciones obtenidas durante el desarrollo en conocimiento documentado, facilitando la toma de decisiones y la planificación de futuras iteraciones del producto.
+
+**a) Objetivos del Shareback**
+
+- Compartir los hallazgos obtenidos durante la etapa de experimentación.
+- Identificar las mejoras técnicas y funcionales realizadas en la plataforma.
+- Documentar las dificultades encontradas durante la implementación To-Be.
+- Relacionar las evidencias obtenidas con las preguntas del Question Backlog.
+- Establecer acciones de mejora para las siguientes iteraciones de PuntoSabor.
+
+**b) Learning Workflow**
+
+Para organizar el aprendizaje continuo de PuntoSabor, se propone el siguiente flujo de trabajo:
+
+| Etapa | Actividad | Artefacto generado |
+|---|---|---|
+| 1. Identificación | Identificar incertidumbres y necesidades de los segmentos objetivo. | Raw Material y Question Backlog. |
+| 2. Planificación | Definir las hipótesis, métricas y condiciones de evaluación. | Experiment Cards y Experiment Design. |
+| 3. Implementación | Desarrollar las mejoras correspondientes a la versión To-Be. | Código fuente, commits y Pull Requests. |
+| 4. Validación | Ejecutar pruebas funcionales, técnicas y entrevistas con usuarios. | Capturas, reportes de pruebas y registros de entrevistas. |
+| 5. Análisis | Interpretar las evidencias y determinar las limitaciones de los resultados. | Registro de hallazgos y aprendizajes. |
+| 6. Shareback | Socializar los resultados y las decisiones con los integrantes del equipo. | Resumen de aprendizajes y acuerdos. |
+| 7. Iteración | Incorporar el conocimiento obtenido en la planificación del producto. | Question Backlog y Product Backlog actualizados. |
+
+El flujo tiene un carácter iterativo, permitiendo que los aprendizajes de una etapa sean utilizados como entrada para nuevas preguntas, experimentos y mejoras del producto.
+
+**c) Registro de hallazgos y aprendizajes**
+
+Durante la implementación y verificación técnica de la aplicación móvil se identificaron los siguientes hallazgos:
+
+| ID | Hallazgo | Aprendizaje obtenido | Decisión o acción |
+|---|---|---|---|
+| L-01 | La aplicación móvil utilizaba una dirección antigua del backend. | Es necesario verificar la vigencia de los servicios externos antes de realizar pruebas funcionales. | Actualizar la URL de Railway y documentar la conexión. |
+| L-02 | El formulario permitía ingresar determinados valores inválidos. | La validación de datos debe realizarse antes de enviar solicitudes al backend. | Incorporar validaciones de precios, teléfonos, horarios y servicios. |
+| L-03 | Las reglas de validación estaban asociadas directamente a la interfaz gráfica. | Separar las responsabilidades facilita el mantenimiento y las pruebas automatizadas. | Centralizar las reglas en HuariqueValidator.kt. |
+| L-04 | El proceso de guardado requería protección frente a solicitudes repetidas. | Controlar el estado del procesamiento contribuye a evitar operaciones duplicadas desde la aplicación. | Incorporar una verificación previa al guardado en el ViewModel. |
+| L-05 | Las pruebas manuales requieren repetir los mismos escenarios después de cada modificación. | Las pruebas automatizadas permiten verificar las reglas de negocio de manera reproducible. | Incorporar 12 pruebas unitarias mediante JUnit. |
+| L-06 | La navegación móvil está orientada principalmente a propietarios de huariques. | Las mejoras deben considerar el alcance funcional de cada plataforma y segmento objetivo. | Priorizar las funcionalidades de gestión de establecimientos en la aplicación móvil. |
+
+**d) Artefactos de aprendizaje**
+
+Los artefactos generados durante la implementación permiten conservar las evidencias técnicas y facilitan su posterior revisión por parte del equipo.
+
+| Artefacto | Propósito | Evidencia |
+|---|---|---|
+| Registro de cambios | Mantener la trazabilidad de las mejoras implementadas. | Seis commits en el repositorio móvil. |
+| Pruebas funcionales | Verificar las restricciones del formulario frente a datos incorrectos. | Capturas de las validaciones implementadas. |
+| Reporte de pruebas unitarias | Comprobar el comportamiento de las reglas de validación. | 13 pruebas aprobadas, sin fallos. |
+| Documentación técnica | Facilitar la comprensión y reproducción de las mejoras. | README.md de la aplicación móvil. |
+| Pull Request | Registrar los cambios integrados en la rama de desarrollo. | Pull Request #1 fusionado en develop. |
+| Experiment Cards | Mantener la trazabilidad de los objetivos de aprendizaje. | Experimentos EXP-01 a EXP-05. |
+
+<div align="center">
+  <img src="./assets/to-be-mobile/11-mobile-pruebas-unitarias-junit.png" alt="Resultados de las pruebas automatizadas" width="800px">
+  <p><em>Figura 8.X: Reporte de pruebas unitarias utilizado como artefacto de aprendizaje técnico.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/14-mobile-commits-evidence.png" alt="Registro de contribuciones" width="800px">
+  <p><em>Figura 8.X: Registro de cambios que permite mantener la trazabilidad de las mejoras implementadas.</em></p>
+</div>
+
+**e) Relación del aprendizaje con la experimentación**
+
+Los hallazgos técnicos obtenidos durante el desarrollo de la aplicación móvil se relacionan principalmente con el experimento EXP-03, orientado a evaluar la facilidad del registro de huariques por parte de los propietarios.
+
+Las validaciones implementadas contribuyen a prevenir errores durante el ingreso de información. No obstante, su funcionamiento técnico no demuestra por sí solo una mejora en la tasa de registros completados ni una reducción del tiempo de registro.
+
+Para determinar el impacto de las mejoras sobre la experiencia de usuario, será necesario evaluar las métricas M-05 (Registration Completion Rate) y M-06 (Registration Time), bajo las condiciones experimentales establecidas en la sección 8.2.
+
+**f) Acciones de mejora para futuras iteraciones**
+
+| ID | Acción propuesta | Prioridad |
+|---|---|---|
+| A-01 | Implementar el formulario de registro dividido en tres pasos esenciales, correspondiente a TBS-04. | Alta |
+| A-02 | Incorporar el guardado parcial del progreso del formulario, correspondiente a TBS-05. | Media |
+| A-03 | Evaluar el proceso de registro mediante sesiones de validación con propietarios de huariques. | Alta |
+| A-04 | Recopilar las métricas M-05 y M-06 para evaluar el experimento EXP-03. | Alta |
+| A-05 | Incorporar la ejecución automática de pruebas unitarias en el pipeline de integración continua. | Media |
+| A-06 | Revisar periódicamente la configuración de los servicios desplegados y la consistencia de los roles de usuario entre plataformas. | Media |
+
+**g) Consolidación y transferencia del conocimiento**
+
+La documentación de los hallazgos, las pruebas y las decisiones técnicas permite que los integrantes de HuariApp dispongan de información verificable para continuar el desarrollo de PuntoSabor.
+
+Como material para una sesión de Shareback, se consolidan los resultados técnicos, las oportunidades de mejora y las acciones pendientes. Estos artefactos podrán ser revisados por el equipo para establecer acuerdos y actualizar los elementos del Question Backlog y del Product Backlog.
+
+De esta manera, el Learning Workflow permite que PuntoSabor evolucione de forma iterativa, utilizando las evidencias obtenidas para reducir incertidumbres y orientar las decisiones de desarrollo hacia las necesidades de los usuarios.
+
+
 ## 8.6. To-Be Software Platform Pre-launch
 
 ### 8.6.1. About-the-Product Intro Video
