@@ -1801,6 +1801,37 @@ Campo | Detalle |
 
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
+A partir de la implementación de las historias TBS-01 a TBS-08 y de la retroalimentación obtenida en las entrevistas de validación con ambos segmentos, se reevalúan las preguntas del Broad Question Backlog original. A diferencia de la primera puntuación, que se basaba en supuestos del equipo, esta repuntuación incorpora evidencia directa de usuarios reales que probaron la versión final de PuntoSabor.
+
+| Prioridad | ID | Pregunta | C | R | IM | IN | Total |
+|---|---|---|---|---|---|---|---|
+| 1 | Q-04 | ¿Qué señales de autenticidad generan reseñas confiables? | 5 | 3 | 4 | 4 | 16 |
+| 2 | Q-01 | ¿Priorizar visualmente los filtros de precio y categoría mejora la eficiencia de búsqueda? | 5 | 2 | 5 | 4 | 16 |
+| 3 | Q-06 | ¿Los mapas y la geolocalización facilitan encontrar un huarique? | 3 | 4 | 4 | 4 | 15 |
+| 4 | Q-02 | ¿Mostrar la fecha de actualización de la información del huarique aumenta la confianza del usuario? | 5 | 1 | 5 | 4 | 15 |
+| 5 | Q-03 | ¿Un formulario dividido en pasos reduce el abandono durante el registro de huarique? | 5 | 1 | 5 | 4 | 15 |
+| 6 | Q-05 | ¿Una comparación simplificada de membresías ayuda a decidir el plan? | 5 | 1 | 5 | 4 | 15 |
+| 7 | Q-07 | ¿Facilitar que los propietarios actualicen su información reduce datos obsoletos? | 3 | 3 | 4 | 3 | 13 |
+| 8 | Q-08 | ¿Los usuarios regresan después de guardar favoritos? | 4 | 3 | 3 | 2 | 12 |
+ 
+Nota sobre el orden: en caso de empate en el puntaje total, se prioriza la pregunta que conserva mayor Riesgo, por representar la mayor incertidumbre pendiente de resolver en el siguiente ciclo.
+ 
+A continuación se detalla el cambio de puntaje de cada pregunta respecto al Broad Question Backlog original de la sección 8.1.4, con el sustento obtenido en las entrevistas.
+ 
+Q-04 subió de Confianza 4 a 5, pues el entrevistado del segmento explorador confirmó que la foto, la fecha de visita y el nombre del autor funcionan mejor en conjunto que por separado para generar confianza, validando el enfoque implementado. El Riesgo bajó de 5 a 3, ya que la combinación de señales está validada conceptualmente, aunque se mantiene parte del riesgo porque el modelo de datos de reseñas todavía no registra foto ni fecha de visita reales. El Interés subió de 3 a 4 porque el mismo entrevistado señaló una necesidad adicional no cubierta: un sistema que verifique que las reseñas provienen de comensales reales y no de los propios dueños haciéndose autopublicidad.
+ 
+Q-01 subió de Confianza 4 a 5 y de Riesgo 5 a 2, pues el entrevistado confirmó que tanto el filtro de categoría como el de precio son útiles y fáciles de ubicar en la parte superior de la pantalla. Se mantiene un riesgo residual porque calificó la intuición de la búsqueda combinada con un 7 sobre 10 pensando en un usuario sin experiencia previa en apps similares, lo que sugiere pulir las etiquetas o el onboarding de esos filtros.
+ 
+Q-06 subió su Interés de 3 a 4 porque el mismo entrevistado pidió explícitamente incorporar una vista de mapa satelital para ubicar puntos de referencia físicos y llegar más fácil a zonas desconocidas, confirmando que sigue siendo una necesidad real y no resuelta.
+ 
+Q-02 bajó su Riesgo de 5 a 1, ya que la funcionalidad quedó implementada, se corrigió el bug de backend que impedía guardar la fecha, y el entrevistado confirmó que ver la fecha de actualización le da tranquilidad y evita visitar locales que ya cerraron. El Impacto subió de 4 a 5 por ese mismo motivo, al evitar directamente una mala experiencia concreta.
+ 
+Q-03 subió su Confianza de 4 a 5 y bajó su Riesgo de 5 a 1: el entrevistado, hijo del dueño de un huarique, confirmó que el registro en tres pasos resultó mucho más sencillo, claro y manejable que un formulario largo en una sola pantalla, sin campos innecesarios. El Impacto subió a 5 porque además valoró positivamente el guardado automático del progreso al pausar el registro, señalando que esa función le genera confianza.
+ 
+Q-05 subió su Confianza de 4 a 5 y bajó su Riesgo de 4 a 1: el entrevistado confirmó que las diferencias y beneficios de los tres planes quedaron bien detallados y claros, y que la etiqueta de plan más popular le transmitió seguridad. El Impacto subió a 5 porque, tras probar la comparación, expresó disposición real a registrar el negocio familiar en la plataforma.
+ 
+Q-07 y Q-08 no fueron evaluadas directamente en esta ronda de entrevistas y mantienen su puntaje del backlog original.
+
 ## 8.5. Continuous Learning
 
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
