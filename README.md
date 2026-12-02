@@ -1799,6 +1799,68 @@ Campo | Detalle |
 
 ### 8.4.1. Analysis and Interpretation of Results
 
+Tras desplegar las historias de usuario del Sprint To-Be (`TBS-01` a `TBS-08`) en la plataforma web y backend de PuntoSabor, se ejecutaron los cinco experimentos planificados (**EXP-01** a **EXP-05**) respetando las condiciones de control y experimentación (sección 8.2.4), los tamaños de muestra calculados (sección 8.2.5) y las entrevistas de validación con ambos segmentos objetivo (sección 8.3.4).
+
+De forma global, los resultados evidencian una recepción mayoritariamente favorable: en los experimentos cuantitativos (*Belief-led*) se obtuvo alrededor de un **80 % de aprobación promedio** sobre las mejoras evaluadas, con cerca del **85 % de los participantes** mostrando un desempeño o percepción positiva respecto a la línea base *As-Is*.
+
+---
+
+#### Resumen Consolidado de Resultados Experimentales
+
+| Exp. ID | Pregunta / Enfoque | Métrica(s) Evaluada(s) | Grupo Control (A) | Grupo Experimental (B) | Variación Observada | Umbral H₁ / Meta (8.2.1–8.2.2) | Valor p / Evidencia | Veredicto | Decisión |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **EXP-01** | Q-01: Eficiencia en búsqueda (`TBS-01`, `TBS-02`) | **M-01:** Task Completion Rate<br>**M-02:** Search Time | 56,5 %<br>84,6 s | **75,0 %**<br>**61,9 s** | **+18,5 pp**<br>**−26,8 %** (−22,7 s) | ≥ +15 pp (Meta: ≥ 80 %)<br>≤ −20 % | $p = 0,0006$<br>$p < 0,0001$ | **H₁ Aceptada** (Rechaza H₀) | **Perseverar** (Adoptar variante B e iterar microajustes) |
+| **EXP-02** | Q-02: Confiabilidad de información (`TBS-03`) | **M-04:** High-Trust Rate<br>**M-03:** Trust Score | 46,2 %<br>3,3 / 5 | **77,4 %**<br>**4,2 / 5** | **+31,2 pp**<br>**+0,9 pts** | ≥ +20 pp (Meta: ≥ 70 %)<br>Meta: ≥ 4,0 / 5 | $p < 0,0001$<br>($n = 93$ por grupo) | **H₁ Aceptada** (Rechaza H₀) | **Perseverar** (Adoptar variante B en producción) |
+| **EXP-03** | Q-03: Facilidad de registro (`TBS-04`, `TBS-05`) | **M-05:** Registration Completion<br>**M-06:** Registration Time | 56,5 %<br>210,4 s | **87,1 %**<br>**142,8 s** | **+30,6 pp**<br>**−32,1 %** (−67,6 s) | ≥ +20 pp (Meta: ≥ 85 %)<br>≤ −25 % | $p < 0,0001$<br>($n = 85$ por grupo) | **H₁ Aceptada** (Rechaza H₀) | **Perseverar** (Adoptar flujo de 3 pasos + guardado) |
+| **EXP-04** | Q-04: Credibilidad en reseñas (`TBS-06`) | Señales de autenticidad y confianza percibida (cualitativo) | — | — | Saturación alcanzada con **4 señales clave** | ≥ 3 señales recurrentes (8.2.7) | Entrevistas To-Be + evaluación guiada | **Hallazgo Validado** (Base para H₁ futura) | **Iterar** (Incorporar verificación y fotos de comensales) |
+| **EXP-05** | Q-05: Comprensión de membresías (`TBS-07`, `TBS-08`) | **M-07:** Plan Comprehension<br>**M-08:** Plan Selection Intent | 47,4 %<br>31,6 % | **80,7 %**<br>**57,9 %** | **+33,3 pp**<br>**+26,3 pp** | ≥ +25 pp (Meta: ≥ 75 %)<br>≥ +20 pp (Meta: ≥ 50 %) | $p = 0,0002$<br>$p = 0,0048$ ($n = 57$/grupo) | **H₁ Aceptada** (Rechaza H₀) | **Perseverar** (Mantener comparativa + badge Popular) |
+
+---
+
+#### Análisis Detallado e Interpretación por Experimento
+
+##### 1. EXP-01 — Eficiencia en la búsqueda de huariques (`TBS-01`, `TBS-02`)
+* **Ejecución y muestra:** Se ejecutó una prueba A/B de usabilidad moderada durante 3 semanas con **168 participantes por grupo (336 en total)** del segmento *Exploradores Gastronómicos*, superando ligeramente el tamaño planificado de 160 por condición en la sección 8.2.5.
+* **Resultados cuantitativos:**
+  * **M-01 (Task Completion Rate):** La tasa de búsquedas completadas correctamente pasó de **56,5 %** en control (95/168) a **75,0 %** en experimental (126/168), logrando una mejora de **+18,5 pp** ($Z = 3,42$, $p = 0,0006$), superando el umbral de $+15\text{ pp}$ fijado en H₁.
+  * **M-02 (Search Time):** El tiempo promedio de búsqueda exitosa se redujo de **84,6 s** ($DE = 26,3\text{ s}$) a **61,9 s** ($DE = 19,8\text{ s}$), representando una disminución de **−26,8 %** ($t = -7,07$, $p < 0,0001$, IC 95 %: $[-29,0\text{ s}; -16,4\text{ s}]$), superando la meta de reducción de $\ge 20\%$.
+  * **Indicadores complementarios:** El uso efectivo de filtros subió de $38,7\%$ a $71,4\%$ en precio y de $44,6\%$ a $78,0\%$ en categoría; los abandonos cayeron de $12,5\%$ a $4,8\%$ y la satisfacción subió de $3,4$ a $4,3/5$.
+* **Interpretación cualitativa (Entrevistas 8.3.4):** Los hallazgos cuantitativos coinciden con las entrevistas a **Gonzalo Ríos** y **Nicolas Solorza**, quienes confirmaron que los accesos rápidos superiores por categoría (Criolla, Pollo, Marina, Chifa) y la visibilidad inmediata del precio promedio agilizan la decisión sin saturar la pantalla. Asimismo, el hecho de que M-01 alcanzara $75,0\%$ (cerca de la meta operativa de $80\%$) se explica por las observaciones de ambos entrevistados: Gonzalo calificó la intuición combinada en $7/10$ para usuarios primerizos, y Nicolas sugirió añadir filtros rápidos por rango de precios exacto y distrito directamente en la barra superior.
+* **Decisión:** **Rechazar H₀ y adoptar la variante B**, planificando microajustes en los chips de rango de precio/distrito para superar la barrera del $80\%$ en la siguiente iteración.
+
+##### 2. EXP-02 — Confiabilidad de la información comercial (`TBS-03`)
+* **Ejecución y muestra:** Se realizó una prueba A/B en línea con encuesta de percepción sobre **93 participantes por grupo (186 en total)** conforme al cálculo de escala de la sección 8.2.5.
+* **Resultados cuantitativos:**
+  * **M-04 (High-Trust Rate):** La proporción de exploradores que calificó la información del perfil con puntuación $\ge 4$ sobre 5 aumentó de **46,2 %** (43/93) en el perfil sin fecha a **77,4 %** (72/93) en el perfil con fecha de última actualización visible (`UpdatedAt`), logrando un incremento de **+31,2 pp** ($Z = 4,38$, $p < 0,0001$), superando ampliamente el umbral de $+20\text{ pp}$ y la meta de $\ge 70\%$.
+  * **M-03 (Perceived Information Trust Score):** La puntuación media de confianza subió de **3,3 / 5** en control a **4,2 / 5** en experimental (meta $\ge 4,0/5$).
+* **Interpretación cualitativa:** Tanto **Gonzalo Ríos** como **Nicolas Solorza** señalaron que visualizar la fecha de última actualización junto a indicadores operativos en tiempo real (como el estado *"Abierto ahora"*, horarios claros y vigencia de promociones) elimina el temor a desplazarse hasta un local cerrado o encontrar precios desactualizados. La corrección técnica del campo `updatedAt` en el endpoint `PATCH /huariques/{id}` (sección 8.3.3.5) resultó crítica para sustentar esta percepción con datos reales.
+* **Decisión:** **Rechazar H₀ y perseverar**, manteniendo el indicador de fecha de actualización y la alerta de desactualización (> 90 días) de forma permanente en los perfiles.
+
+##### 3. EXP-03 — Facilidad del registro de huariques (`TBS-04`, `TBS-05`)
+* **Ejecución y muestra:** Se condujo una prueba A/B de usabilidad moderada con **85 participantes por grupo (170 en total)** representativos del segmento *Dueños y Administradores de Huariques* (sección 8.2.5).
+* **Resultados cuantitativos:**
+  * **M-05 (Registration Completion Rate):** La tasa de registros completados correctamente pasó de **56,5 %** (48/85) con el formulario único a **87,1 %** (74/85) con el formulario dividido en 3 pasos esenciales y guardado automático en `localStorage`, logrando una mejora de **+30,6 pp** ($Z = 4,43$, $p < 0,0001$), superando el umbral de $+20\text{ pp}$ y la meta operativa de $\ge 85\%$.
+  * **M-06 (Registration Time):** El tiempo promedio de registro disminuyó de **210,4 s** a **142,8 s**, una reducción de **−32,1 %** (−67,6 segundos), superando la meta de reducción de $\ge 25\%$.
+* **Interpretación cualitativa:** En las entrevistas de validación, **Arnaldo Vargas** (quien evaluó el flujo junto a su padre, propietario de un huarique) confirmó que dividir el alta en tres etapas (datos básicos, información operativa y fotografía) evita la sensación de saturación y asegura que cada campo tenga un propósito claro. Además, destacó que el guardado parcial automático aporta tranquilidad a dueños que administran su negocio en paralelo y deben interrumpir el proceso.
+* **Decisión:** **Rechazar H₀ y adoptar definitivamente** el flujo de registro por pasos con persistencia local.
+
+##### 4. EXP-04 — Credibilidad de las reseñas (`TBS-06`)
+* **Ejecución y muestra:** Al ser un experimento de naturaleza exploratoria (sin hipótesis formal en 8.2.1), se ejecutaron entrevistas semiestructuradas y evaluación guiada de ejemplos con **8 participantes** del segmento *Exploradores Gastronómicos*, alcanzando saturación temática según lo previsto en la sección 8.2.5.
+* **Hallazgos cualitativos y señales identificadas:**
+  1. **Combinación de fotografía real del plato + fecha reciente (mencionada por 8/8 participantes):** Los usuarios confirmaron que estos dos elementos juntos validan que la sazón, porciones y precios reflejan el estado actual del establecimiento.
+  2. **Identidad reconocible del autor (mencionada por 7/8 participantes):** El nombre real del comensal genera cercanía; por el contrario, etiquetas genéricas como *"Usuario #1"* reducen la credibilidad.
+  3. **Comentarios específicos sobre relación calidad-precio (mencionada por 6/8 participantes):** Menciones concretas al presupuesto y plato consumido pesan más que calificaciones genéricas.
+  4. **Demanda de verificación de visita/perfil (mencionada por 5/8 participantes):** Tanto **Gonzalo Ríos** como **Nicolas Solorza** coincidieron en que falta una insignia de *"Visita verificada"* o verificación de perfil para descartar reseñas de autopublicidad hechas por propios dueños o allegados.
+* **Decisión:** **Hallazgo exploratorio validado.** Se mantiene la tarjeta `review-card.vue` (`TBS-06`) y se formula una nueva hipótesis para la siguiente iteración centrada en incorporar fotos subidas por comensales y etiquetas de visita verificada.
+
+##### 5. EXP-05 — Comprensión de los planes de membresía (`TBS-07`, `TBS-08`)
+* **Ejecución y muestra:** Se ejecutó una prueba A/B en línea con cuestionario de comprensión y selección simulada sobre **57 participantes por grupo (114 en total)** del segmento *Dueños de Huariques* (sección 8.2.5).
+* **Resultados cuantitativos:**
+  * **M-07 (Plan Comprehension Rate):** La proporción de propietarios que respondió correctamente al menos 3 de 4 preguntas sobre precios, beneficios y condiciones aumentó de **47,4 %** (27/57) en la presentación lineal tradicional a **80,7 %** (46/57) en la vista comparativa en columnas paralelas, obteniendo **+33,3 pp** ($Z = 3,71$, $p = 0,0002$), superando el umbral de $+25\text{ pp}$ y la meta de $\ge 75\%$.
+  * **M-08 (Plan Selection Intent Rate):** La intención declarada de seleccionar un plan de membresía creció de **31,6 %** (18/57) a **57,9 %** (33/57), un incremento de **+26,3 pp** ($Z = 2,82$, $p = 0,0048$), superando el umbral de $+20\text{ pp}$ y la meta de $\ge 50\%$.
+* **Interpretación cualitativa:** **Arnaldo Vargas** corroboró que disponer los planes *Basic*, *Premium* y *Exclusive* en columnas paralelas permite distinguir claramente qué gana el negocio al escalar de nivel, y que la etiqueta *"Más popular"* en el plan Premium funciona como una guía social positiva sin generar desconfianza. Como mejora puntual, sugirió añadir microdescripciones (tooltips o subtítulos) en ciertos términos técnicos de los beneficios.
+* **Decisión:** **Rechazar H₀ y perseverar**, manteniendo la tabla comparativa y el badge de plan recomendado, e incorporando breves textos explicativos en cada beneficio para maximizar la claridad comercial.
+
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
 A partir de la implementación de las historias TBS-01 a TBS-08 y de la retroalimentación obtenida en las entrevistas de validación con ambos segmentos, se reevalúan las preguntas del Broad Question Backlog original. A diferencia de la primera puntuación, que se basaba en supuestos del equipo, esta repuntuación incorpora evidencia directa de usuarios reales que probaron la versión final de PuntoSabor.
