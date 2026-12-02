@@ -5280,6 +5280,8 @@ De esta manera, el Learning Workflow permite que PuntoSabor evolucione de forma 
 
 ### 8.6.1. About-the-Product Intro Video
 
+About-the-Product: https://youtu.be/vB1sn88wkCM
+
 ### 8.6.2. Resumen usando Gees FrameWork
 
 El GEES Framework (*Global, Economic, Environmental y Social*) nos permite analizar en profundidad el alcance y el impacto integral de PuntoSabor como plataforma de software orientada a conectar a los exploradores gastronómicos con los huariques locales y a brindar herramientas digitales a los dueños de estos negocios. Al abordar tanto la experiencia de usuario en web y móvil como la operación técnica de su backend en .NET 8 y base de datos relacional, este marco facilita evaluar cómo el producto genera valor sostenido más allá de una simple vitrina comercial.
