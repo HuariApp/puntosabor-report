@@ -1733,15 +1733,15 @@ Campo | Detalle |
 
 | Campo | Detalle |
 | --- | --- |
-| **Nombre entrevistado** | |
-| **Edad** | |
-| **Departamento / Distrito** | |
-| **Inicio del video** | |
-| **Fin del video** | |
-| **Duración** | |
-| **Link del video** | |
-| **Foto entrevista** | |
-| **Resumen** | |
+| **Nombre entrevistado** | Nicolas Solorza|
+| **Edad** | 24 |
+| **Departamento / Distrito** | Lima, Lince |
+| **Inicio del video** | 0:00 |
+| **Fin del video** | 9:04|
+| **Duración** | 9:04 |
+| **Link del video** | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d995_upc_edu_pe/IQArOcs0-ehFRbdna7PPk1ZmAWnYqMgTiUrQWc_C5visHxI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=pQ2X45 (https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d995_upc_edu_pe/IQArOcs0-ehFRbdna7PPk1ZmAWnYqMgTiUrQWc_C5visHxI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=pQ2X45) |
+| **Foto entrevista** | <img src="./assets/entrevistas/Entrevista_Solorza.png‎" alt="Solorza" width="500"/> |
+| **Resumen** | El entrevistado valoró positivamente las mejoras implementadas en PuntoSabor, destacando que la búsqueda resulta mucho más rápida e intuitiva gracias a los botones de acceso directo por categoría (como Pollo, Marina, Criolla y Chifa) y a la visualización inmediata del precio promedio en las tarjetas, lo que facilita comparar opciones dentro de su presupuesto sin necesidad de escribir en el buscador. Asimismo, señaló que combinar la búsqueda por nombre o distrito, las etiquetas superiores y el mapa interactivo con pines funciona de manera limpia y sin saturar la pantalla. Respecto a la confiabilidad, afirmó que los indicadores de estado en tiempo real (como el aviso en verde de "Abierto ahora", los horarios claros y la vigencia de las promociones) aumentan su seguridad de que la información está al día y evitan el riesgo de acudir a un local cerrado o con precios desactualizados. En cuanto a las reseñas, indicó que la fecha de publicación reciente, la calificación con estrellas y los comentarios directos sobre la relación calidad-precio son los elementos más determinantes para decidir dónde comer, aunque señaló que faltan fotos reales de los platos subidas por comensales, una etiqueta de "Visita verificada" y el nombre real del autor en lugar de identificadores genéricos como "Usuario #1". Finalmente, expresó que usaría la plataforma con mucha mayor frecuencia tanto para almuerzos económicos entre semana como para salidas espontáneas los fines de semana, y sugirió como mejoras futuras incorporar filtros rápidos por rango de precios exacto y distrito en la barra superior, además de mostrar fotografías de platos bandera en lugar de solo logotipos en las tarjetas de resultados. |
 
 | Campo | Detalle |
 | --- | --- |
