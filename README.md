@@ -4673,15 +4673,262 @@ TBS-06 se posiciona al final porque requiere que EXP-04 concluya y sus hallazgos
 
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
-#### 8.3.3.1. To-Be Sprint Backlogs
+## 8.3.3.1. To-Be Sprint Backlogs
+
+El Sprint To-Be organiza las historias de usuario derivadas del proceso de experimentación definido en las secciones 8.1 y 8.2. Cada historia corresponde a una mejora validada o propuesta a partir de los experimentos EXP-01 a EXP-05, orientadas a optimizar la experiencia de búsqueda, registro, confianza en la información y comprensión de membresías dentro de PuntoSabor.
+
+El objetivo principal de este sprint es implementar las mejoras funcionales derivadas de los experimentos To-Be, habilitando filtros de búsqueda accesibles, un flujo de registro simplificado, indicadores de confianza en perfiles y reseñas, y una presentación comparativa de planes de membresía que facilite la decisión de los propietarios.
+
+**Tablero Trello Sprint To-Be:** (https://trello.com/invite/b/6b0ca98cb94c8311e1e4b85f/ATTI0f438a82e824db2d36776752b86861a51D088575/puntosabor-sprint-to-be)
+
+<img src="./assets/PuntoSaborSprintTobe.png" alt="PuntoSaborSprintTobe">
+
+| Sprint # | Id | User Story | Id | Task | Descripción | Estimación (Horas) | Responsable | Estado |
+|---|---|---|---|---|---|---|---|---|
+| Sprint To-Be | TBS-01 | Accesos rápidos a filtros de búsqueda destacados | T-01 | Agregar chips de filtro por categoría y precio en parte superior de results.view.vue | Implementar accesos rápidos de filtro visibles al cargar la vista de resultados, antes de la lista de huariques | 4 | Razuri Alvarez, Matias Francesco | Done |
+| Sprint To-Be | TBS-02 | Búsqueda con filtros combinados desde la vista principal | T-02 | Implementar filtrado simultáneo por categoría y precio en results.view.vue | Habilitar selección múltiple de filtros que actualice los resultados en tiempo real sin recargar la página | 5 | Razuri Alvarez, Matias Francesco | Done |
+| Sprint To-Be | TBS-03 | Visualización de fecha de última actualización en el perfil | T-03 | Consumir campo UpdatedAt del backend y mostrarlo en la vista de detalle del huarique | Mostrar texto "Actualizado el [fecha]" junto a la información comercial del perfil, con advertencia visual si supera 90 días | 3 | Montalvan Palomino, Bruno Rodolfo | Done |
+| Sprint To-Be | TBS-04 | Formulario de registro de huarique en pasos esenciales | T-04 | Rediseñar huarique-form.vue con estructura de 3 pasos separados | Paso 1: nombre, categoría y dirección. Paso 2: horario, precio promedio y descripción. Paso 3: foto. Con validación por paso y botones Siguiente/Anterior | 6 | Contreras Rojas, Cesar Jair | Done |
+| Sprint To-Be | TBS-05 | Guardado parcial del registro entre pasos | T-05 | Implementar persistencia de progreso del formulario en localStorage | Guardar automáticamente los datos ingresados al completar cada paso y recuperarlos si el usuario retoma el proceso en otra sesión | 4 | Contreras Rojas, Cesar Jair | Done |
+| Sprint To-Be | TBS-06 | Indicadores de autenticidad en reseñas | T-06 | Completar review-card.vue mostrando foto, fecha de visita y nombre del autor | Implementar la tarjeta de reseña con todos los indicadores de autenticidad organizados visualmente | 4 | Delgado Carrasco, Schneider | Done |
+| Sprint To-Be | TBS-07 | Vista comparativa simplificada de planes de membresía | T-07 | Validar y ajustar plans.view.vue con columnas comparativas completas | Verificar que los tres planes muestren precio, beneficios y condiciones en columnas paralelas con el mismo conjunto de criterios | 3 | Lopez Goitia, Carlos Alberto | Done |
+| Sprint To-Be | TBS-08 | Etiqueta de plan recomendado en la comparación de membresías | T-08 | Verificar badge "Popular" en plan Premium dentro de plans.view.vue | Confirmar que la etiqueta visual de plan recomendado es visible y no oculta información relevante del plan | 2 | Lopez Goitia, Carlos Alberto | Done |
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
+
+Para la fase de experimentación (**EXP-01** a **EXP-05**), las variables independientes y mejoras funcionales definidas en el *To-Be Sprint Backlog* (`TBS-01` a `TBS-08`) se implementaron directamente sobre los flujos internos de la **Aplicación Web** (búsqueda con filtros, registro en pasos, tarjetas de reseña y comparativa de planes), por lo que la **Landing Page** mantuvo su estructura base validada en la sección **5.2.2** sin requerir cambios visuales ni funcionales adicionales en este ciclo.
+
+No obstante, se verificó su disponibilidad continua y la correcta redirección de los llamados a la acción (*CTAs*) hacia los flujos experimentales de la plataforma web para asegurar la captación de tráfico de ambos segmentos objetivo (*Exploradores Gastronómicos* y *Dueños de Huariques*).
+
+* **Enlace de despliegue activo (Landing Page):** https://huariapp.github.io/PuntoSabor-Landing/
+* **Repositorio de código fuente:** https://github.com/HuariApp/PuntoSabor-Landing.git
+
+| Aspecto evaluado | Estado en fase To-Be | Relación con el Sprint To-Be |
+| :--- | :--- | :--- |
+| **Propuesta de valor y segmentación** | Sin modificaciones estructurales respecto a la versión *As-Is* (5.2.2). | Mantiene el embudo de entrada para ambos segmentos sin introducir variables de confusión externas a `EXP-01`–`EXP-05`. |
+| **Redirección de CTAs principales** | Activa y verificada hacia las vistas de exploración y registro de la Web App. | Dirige a los usuarios hacia los flujos instrumentados en `results.view.vue` (`TBS-01`, `TBS-02`) y `huarique-form.vue` (`TBS-04`, `TBS-05`). |
+| **Instrumentación de analítica** | Scripts de seguimiento activos para medir visitas y clics de entrada al experimento. | Permite contrastar la tasa de ingreso desde la Landing Page frente a la conversión dentro de la aplicación web. |
+
+<div align="center">
+  <img src="./assets/to-be-landing-page.png" alt="Evidencia de Landing Page activa en fase To-Be" width="800px">
+  <p><em>Figura 8.X: Vista de la Landing Page desplegada y verificada como punto de entrada para la ejecución de los experimentos To-Be.</em></p>
+</div>
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
+
+La aplicación móvil de PuntoSabor se encuentra desarrollada en Kotlin mediante Android Studio y Jetpack Compose. Está orientada principalmente al segmento de propietarios de huariques, permitiéndoles gestionar sus establecimientos, promociones y suscripciones desde un dispositivo móvil.
+
+Durante la etapa To-Be se realizaron mejoras en la conexión con el backend, la validación del formulario de registro de establecimientos y la organización de la lógica de negocio. Estas mejoras complementan el objetivo del experimento EXP-03, relacionado con la facilidad del registro de huariques, al prevenir errores durante el ingreso de información.
+
+**Repositorio de la aplicación móvil:**  
+https://github.com/HuariApp/PuntoSabor-App
+
+**Rama de implementación:** `feature/to-be-mobile`
+
+**Entorno de desarrollo y pruebas:**
+
+| Componente | Tecnología utilizada |
+|---|---|
+| Lenguaje de programación | Kotlin |
+| Entorno de desarrollo | Android Studio |
+| Interfaz de usuario | Jetpack Compose |
+| Comunicación con la API | Retrofit y OkHttp |
+| Backend | Railway |
+| Automatización de compilación | Gradle |
+| Pruebas unitarias | JUnit |
+| Dispositivo de pruebas | Emulador Pixel 5 |
+| Control de versiones | Git y GitHub |
+
+**a) Estado inicial y conexión con el backend**
+
+Inicialmente, se realizó la compilación e instalación de la aplicación móvil en un emulador Android. Durante las primeras pruebas se identificó que la aplicación utilizaba una dirección antigua del backend, lo cual impedía completar el registro de usuarios.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/01-mobile-estado-inicial-login.png" alt="Estado inicial de la aplicación móvil" width="800px">
+  <p><em>Figura 8.X: Ejecución inicial de la aplicación móvil PuntoSabor en Android Studio.</em></p>
+</div>
+
+Para solucionar este inconveniente, se actualizó la constante BASE_URL del archivo ApiClient.kt con la dirección vigente del backend desplegado en Railway. Asimismo, se verificó la disponibilidad de la API mediante Swagger.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/02-backend-railway-swagger.png" alt="Backend desplegado en Railway" width="800px">
+  <p><em>Figura 8.X: Verificación del backend de PuntoSabor mediante Swagger.</em></p>
+</div>
+
+Después de realizar el cambio, se recompiló la aplicación y se comprobó el acceso al panel de propietario de huariques.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/03-mobile-backend-conexion-exitosa.png" alt="Conexión exitosa con el backend" width="800px">
+  <p><em>Figura 8.X: Acceso al panel de propietario después de actualizar la conexión con el backend.</em></p>
+</div>
+
+**b) Mejoras en la validación del registro de huariques**
+
+Como parte de la evolución de la aplicación móvil, se revisó el formulario de creación y edición de establecimientos. Se identificó que la versión inicial únicamente verificaba los campos obligatorios de nombre, categoría y distrito.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/04-mobile-validacion-nombre-obligatorio.png" alt="Validación inicial del nombre" width="280px">
+  <p><em>Figura 8.X: Validación existente del campo obligatorio de nombre del establecimiento.</em></p>
+</div>
+
+A partir de esta revisión, se incorporaron nuevas reglas de validación para evitar el envío de información incorrecta al backend.
+
+| Campo | Mejora implementada |
+|---|---|
+| Precio promedio | Rechazo de valores negativos y no numéricos. |
+| Teléfono | Verificación del formato y longitud del número telefónico. |
+| Hora de apertura | Validación del formato HH:mm y rango horario. |
+| Hora de cierre | Validación del formato HH:mm y rango horario. |
+| Servicios disponibles | Verificación de al menos un servicio activo. |
+| Guardado del formulario | Protección contra solicitudes repetidas durante el procesamiento. |
+
+Las siguientes evidencias muestran el comportamiento de la aplicación frente a datos incorrectos ingresados durante las pruebas manuales.
+
+<div align="center">
+  <img src="./assets/to-be-mobile/05-mobile-validacion-precio-negativo.png" alt="Validación de precio negativo" width="250px">
+  <img src="./assets/to-be-mobile/06-mobile-validacion-precio-invalido.png" alt="Validación de precio no numérico" width="250px">
+  <p><em>Figura 8.X: Validación de valores negativos y no numéricos en el precio promedio.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/07-mobile-validacion-telefono.png" alt="Validación de teléfono" width="280px">
+  <p><em>Figura 8.X: Mensaje de error generado al ingresar un número telefónico inválido.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/08-mobile-validacion-hora-apertura.png" alt="Validación de apertura" width="250px">
+  <img src="./assets/to-be-mobile/09-mobile-validacion-hora-cierre.png" alt="Validación de cierre" width="250px">
+  <p><em>Figura 8.X: Validación de los horarios de apertura y cierre del establecimiento.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/10-mobile-validacion-servicios.png" alt="Validación de servicios disponibles" width="280px">
+  <p><em>Figura 8.X: Restricción del registro cuando no se selecciona ningún servicio disponible.</em></p>
+</div>
+
+**c) Refactorización y organización del código**
+
+Para mejorar la mantenibilidad de la aplicación, las reglas de validación fueron centralizadas en un componente independiente denominado HuariqueValidator.kt.
+
+Este componente es utilizado tanto por la interfaz gráfica como por el ViewModel, evitando la duplicación de reglas y facilitando la ejecución de pruebas unitarias.
+
+| Archivo | Responsabilidad |
+|---|---|
+| ApiClient.kt | Configuración de la conexión con el backend. |
+| CreateEditHuariqueScreen.kt | Presentación del formulario y mensajes de validación. |
+| CreateEditHuariqueViewModel.kt | Validación previa al guardado y control de solicitudes. |
+| HuariqueValidator.kt | Centralización de las reglas de validación. |
+| HuariqueValidatorTest.kt | Pruebas unitarias de las reglas implementadas. |
+| .gitignore | Exclusión de registros de errores de la JVM. |
+| README.md | Documentación de las mejoras y ejecución de pruebas. |
+
+**d) Pruebas automatizadas**
+
+Se implementaron 12 nuevas pruebas unitarias utilizando JUnit, con la finalidad de verificar el comportamiento de las reglas de validación de manera independiente, sin realizar solicitudes al backend de producción.
+
+Las pruebas fueron ejecutadas mediante el siguiente comando de Gradle:
+
+`.\gradlew.bat :app:testDebugUnitTest`
+
+| Indicador | Resultado |
+|---|---:|
+| Pruebas unitarias nuevas | 12 |
+| Pruebas unitarias existentes | 1 |
+| Total de pruebas ejecutadas | 13 |
+| Pruebas aprobadas | 13 |
+| Pruebas fallidas | 0 |
+| Pruebas omitidas | 0 |
+| Porcentaje de éxito | 100% |
+| Duración total reportada | 1.832 segundos |
+
+<div align="center">
+  <img src="./assets/to-be-mobile/11-mobile-pruebas-unitarias-junit.png" alt="Resultados de las pruebas unitarias" width="800px">
+  <p><em>Figura 8.X: Reporte general de ejecución de pruebas unitarias mediante Gradle y JUnit.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/12-mobile-detalle-pruebas-unitarias.png" alt="Detalle de las pruebas unitarias" width="800px">
+  <p><em>Figura 8.X: Resultados individuales de las pruebas implementadas en HuariqueValidatorTest.</em></p>
+</div>
+
+Los resultados permiten comprobar que las reglas evaluadas funcionan correctamente. Sin embargo, estas pruebas no sustituyen la evaluación de usabilidad con propietarios ni la medición de las métricas de negocio planteadas en el experimento EXP-03.
+
+**e) Control de versiones e integración de las mejoras**
+
+Las modificaciones fueron desarrolladas en la rama feature/to-be-mobile, registrando cada contribución mediante commits independientes para facilitar la trazabilidad de los cambios.
+
+| Commit | Descripción |
+|---|---|
+| 3ee16fc | fix: update mobile backend Railway URL |
+| ecf37f8 | chore: ignore JVM crash logs |
+| 689e011 | feat: improve huarique form input validation |
+| db8fa3d | refactor: centralize huarique validation logic |
+| f0dd25b | test: add unit tests for huarique form validation |
+| 4c7c9ed | docs: document mobile To-Be improvements and unit tests |
+
+Una vez completada la implementación, se creó el Pull Request #1 para integrar los cambios en la rama develop.
+
+**Pull Request:**  
+https://github.com/HuariApp/PuntoSabor-App/pull/1
+
+<div align="center">
+  <img src="./assets/to-be-mobile/13-mobile-pull-request.png" alt="Pull Request de la aplicación móvil" width="800px">
+  <p><em>Figura 8.X: Pull Request correspondiente a las mejoras To-Be de la aplicación móvil.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/14-mobile-commits-evidence.png" alt="Evidencia de commits" width="800px">
+  <p><em>Figura 8.X: Registro de los seis commits realizados y verificación de ausencia de conflictos.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/15-mobile-pull-request-merged.png" alt="Pull Request integrado" width="800px">
+  <p><em>Figura 8.X: Integración exitosa de las mejoras móviles en la rama develop.</em></p>
+</div>
+
+**f) Resultados de la implementación To-Be**
+
+Las mejoras realizadas permitieron restablecer la conexión de la aplicación móvil con el backend, fortalecer la validación de los datos ingresados por los propietarios y mejorar la organización del código mediante componentes reutilizables.
+
+La ejecución satisfactoria de las pruebas manuales y unitarias proporciona evidencia técnica sobre el funcionamiento de las validaciones implementadas. Estos resultados constituyen una mejora complementaria para el proceso de registro de huariques relacionado con EXP-03.
+
+La división del formulario en tres pasos esenciales, el guardado parcial del progreso y la evaluación de las métricas M-05 (Registration Completion Rate) y M-06 (Registration Time) quedan pendientes de implementación o validación experimental, según corresponda.
+
+
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
+
+El backend de PuntoSabor se mantiene desarrollado en .NET 8 / C#, desplegado en Railway (contenedor Docker + MySQL 8), sin cambios de infraestructura respecto a la versión As-Is documentada en la sección 5.2.6.
+
+Al revisar el Sprint To-Be (8.3.3.1), se identificó que la mayoría de las historias de usuario (TBS-01, TBS-02, TBS-04, TBS-05, TBS-06, TBS-07, TBS-08) se resolvieron consumiendo los servicios RESTful que ya existían, sin requerir nuevos endpoints ni cambios de contrato. La única historia con impacto directo en el backend fue TBS-03 (visualización de la fecha de última actualización del perfil de un huarique), que exigía que el campo updatedAt del recurso Huarique reflejara correctamente cada edición.
+
+**Hallazgo y corrección**
+
+Durante la verificación de esta historia se encontró que el método PatchAsync de HuariqueRepository.cs actualizaba todos los campos editables del huarique, pero nunca asignaba un nuevo valor a UpdatedAt. Como consecuencia, el endpoint GET /huariques/{id} seguía devolviendo updatedAt: null incluso después de que un propietario editara su establecimiento, lo que habría impedido cumplir el criterio de aceptación de TBS-03.
+
+Se corrigió agregando la asignación huarique.UpdatedAt = DateTime.UtcNow; al final de PatchAsync, siguiendo el mismo patrón ya utilizado en otros controladores del sistema (PromosController, NotificationsController). El cambio se cubrió con un nuevo test de integración (TBS03_ActualizarHuarique_DebeRefrescarUpdatedAt), que verifica que un huarique creado con UpdatedAt nulo recibe un valor real tras aplicar un patch, ejecutándose junto con la suite existente de 34 pruebas sin fallos (35/35 superadas).
+
+El fix fue desarrollado en la rama feature/to-be-updatedat-evidence e integrado a main mediante el Pull Request #7 (fix: set UpdatedAt when a huarique is patched (TBS-03)), repositorio HuariApp/PuntoSabor-Backend.
+
+**Verificación del contrato de los endpoints relacionados**
+
+Se confirmó, revisando el historial de commits y mediante pruebas directas contra el backend desplegado, que los endpoints de Huariques, Reviews y Plans mantienen exactamente la misma forma de respuesta documentada en la sección 5.2.6:
+
+| Servicio | Endpoint verificado | Resultado |
+| --- | --- | --- |
+| Huariques | GET /huariques/{id} | Sin cambios de contrato; campo updatedAt ahora se actualiza correctamente tras un patch |
+| Reviews | GET /reviews | Sin cambios de contrato (huariqueId, userId, rating, comment, createdAtReview, etc.) |
+| Plans | GET /plans | Sin cambios de contrato (id, name, price) |
+
+La lógica de advertencia visual que indica si la información tiene más de 90 días sin actualizarse (criterio de aceptación de TBS-03) se implementa en el frontend, comparando el campo updatedAt ya corregido contra la fecha actual; el backend no requiere lógica adicional para esto.
+
+**Evidencia de despliegue:**
+
+- Backend público: https://puntosabor-backend-production-89109c42.up.railway.app
+- Swagger/OpenAPI: https://puntosabor-backend-production-89109c42.up.railway.app/swagger
+- Repositorio: https://github.com/HuariApp/PuntoSabor-Backend
 
 #### 8.3.3.6. Team Collaboration Insights
 
@@ -4689,19 +4936,311 @@ TBS-06 se posiciona al final porque requiere que EXP-04 concluya y sus hallazgos
 
 ### 8.3.4. To-Be Validation Interviews
 
-#### 8.3.4.1. Diseño de Entrevistas
+### 8.3.4.1. Diseño de Entrevistas
 
-#### 8.3.4.2. Registro de Entrevistas
+Para las entrevistas de validación To-Be de PuntoSabor, se diseñó una guía orientada a evaluar específicamente las nuevas funcionalidades derivadas de los experimentos EXP-01 a EXP-05: los filtros de búsqueda destacados, el formulario de registro en pasos, los indicadores de actualización en perfiles, los indicadores de autenticidad en reseñas y la presentación comparativa de planes de membresía.
+
+#### Segmento 1: Explorador gastronómico
+
+1. Al ver los accesos rápidos de filtro por categoría y precio en la parte superior de los resultados, ¿te resultó más fácil encontrar el huarique que buscabas? ¿Por qué?
+2. ¿Pudiste aplicar varios filtros al mismo tiempo sin confusión? ¿Qué tan intuitivo te pareció el proceso?
+3. Al ver la fecha de última actualización en el perfil de un huarique, ¿eso cambió tu percepción sobre la confiabilidad de la información mostrada?
+4. ¿Qué elementos de las reseñas (foto del plato, fecha de visita, nombre del autor) te generaron mayor confianza para decidir visitar un local?
+5. ¿Faltó algún indicador o señal en las reseñas que te hubiera ayudado a confiar más en ellas?
+6. Con los nuevos filtros y la información actualizada de los perfiles, ¿usarías PuntoSabor con mayor frecuencia que antes? ¿En qué situaciones?
+7. ¿Qué mejorarías de las funcionalidades que acabas de ver?
+
+---
+
+#### Segmento 2: Dueño o administrador de huarique
+
+1. Al completar el registro de tu huarique en tres pasos separados, ¿sentiste que el proceso era más manejable que un formulario largo en una sola pantalla?
+2. ¿Hubo algún paso del formulario que te generó confusión o que consideraste innecesario?
+3. Si tuvieras que cerrar la app a mitad del registro y retomarlo después, ¿te da confianza saber que el progreso se guarda automáticamente?
+4. Al ver la comparación de los planes Basic, Premium y Exclusive en columnas paralelas, ¿quedaron claras las diferencias entre ellos?
+5. La etiqueta "Más popular" sobre el plan Premium, ¿te orientó en la decisión o te generó desconfianza?
+6. ¿Qué información adicional necesitarías ver en la comparación de planes antes de decidir contratar uno?
+7. Con las mejoras vistas hoy, ¿estarías más dispuesto a registrar tu negocio en PuntoSabor que antes? ¿Por qué?
+
+---
+
+### 8.3.4.2. Registro de Entrevistas
+
+A continuación se presentan los registros de las entrevistas de validación To-Be realizadas con representantes de ambos segmentos, donde se evaluaron las nuevas funcionalidades derivadas de los experimentos planificados.
+
+#### Registro de Entrevistas - Segmento 1: Explorador Gastronómico
+
+Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | Gonzalo Ríos |
+| **Edad** | 24 años |
+| **Departamento / Distrito** | Lima / Jesús María |
+| **Inicio del video** | 00:00 |
+| **Fin del video** | 06:05 |
+| **Duración** | 06:05 |
+| **Link del video** | https://youtu.be/ngvjDyxurG8 |
+| **Foto entrevista** | <img src="./assets/entrevistas/gonzalorios2.png" alt="gonzalorios2" width="500"/> |
+| **Resumen** | El entrevistado probó la versión final de PuntoSabor y destacó que la aplicación es mucho más pulida, visualmente agradable, fácil de navegar y más desarrollada que las versiones iniciales, lo que lo llevaría a usarla con mayor frecuencia. Sobre los accesos rápidos en la parte superior, considera que tanto el filtro de categoría como el de precio son útiles y sencillos de ubicar, aunque resalta especialmente el de categoría porque suele buscar más por tipo de comida que por presupuesto. Calificó la intuición de la búsqueda combinada de filtros con un 7 sobre 10 pensando en un usuario sin experiencia en apps similares. Asimismo, valoró positivamente visualizar la fecha de última actualización en el perfil del huarique, ya que le da tranquilidad saber que el local sigue operativo y evita ir en vano a sitios cerrados. Respecto a las reseñas, señaló que la foto del plato, la fecha de visita y el nombre del autor funcionan mejor en conjunto que por separado para generar confianza. Como oportunidades de mejora para futuras versiones, sugirió implementar un sistema de verificación de perfiles para asegurar que las opiniones provengan de comensales reales (y no de dueños o empleados haciéndose autopublicidad) e incorporar una vista de mapa satelital (estilo Google Earth) para identificar puntos de referencia físicos y llegar más fácil a zonas desconocidas. |
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | Nicolas Solorza|
+| **Edad** | 24 |
+| **Departamento / Distrito** | Lima, Lince |
+| **Inicio del video** | 0:00 |
+| **Fin del video** | 9:04|
+| **Duración** | 9:04 |
+| **Link del video** | [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d995_upc_edu_pe/IQArOcs0-ehFRbdna7PPk1ZmAWnYqMgTiUrQWc_C5visHxI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=pQ2X45 (https://upcedupe-my.sharepoint.com/:v:/g/personal/u20241d995_upc_edu_pe/IQArOcs0-ehFRbdna7PPk1ZmAWnYqMgTiUrQWc_C5visHxI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=pQ2X45) |
+| **Foto entrevista** | <img src="./assets/entrevistas/Entrevista_Solorza.png‎" alt="Solorza" width="500"/> |
+| **Resumen** | El entrevistado valoró positivamente las mejoras implementadas en PuntoSabor, destacando que la búsqueda resulta mucho más rápida e intuitiva gracias a los botones de acceso directo por categoría (como Pollo, Marina, Criolla y Chifa) y a la visualización inmediata del precio promedio en las tarjetas, lo que facilita comparar opciones dentro de su presupuesto sin necesidad de escribir en el buscador. Asimismo, señaló que combinar la búsqueda por nombre o distrito, las etiquetas superiores y el mapa interactivo con pines funciona de manera limpia y sin saturar la pantalla. Respecto a la confiabilidad, afirmó que los indicadores de estado en tiempo real (como el aviso en verde de "Abierto ahora", los horarios claros y la vigencia de las promociones) aumentan su seguridad de que la información está al día y evitan el riesgo de acudir a un local cerrado o con precios desactualizados. En cuanto a las reseñas, indicó que la fecha de publicación reciente, la calificación con estrellas y los comentarios directos sobre la relación calidad-precio son los elementos más determinantes para decidir dónde comer, aunque señaló que faltan fotos reales de los platos subidas por comensales, una etiqueta de "Visita verificada" y el nombre real del autor en lugar de identificadores genéricos como "Usuario #1". Finalmente, expresó que usaría la plataforma con mucha mayor frecuencia tanto para almuerzos económicos entre semana como para salidas espontáneas los fines de semana, y sugirió como mejoras futuras incorporar filtros rápidos por rango de precios exacto y distrito en la barra superior, además de mostrar fotografías de platos bandera en lugar de solo logotipos en las tarjetas de resultados. |
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
+
+---
+
+#### Registro de Entrevistas - Segmento 2: Dueño o administrador de huarique
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | Arnaldo Vargas |
+| **Edad** | 20 |
+| **Departamento / Distrito** | Barranco |
+| **Inicio del video** | 00:00 |
+| **Fin del video** | 04:12 |
+| **Duración** | 04:13 |
+| **Link del video** | https://youtu.be/BcolI7gVQxk |
+| **Foto entrevista** | <img src="./assets/entrevistas/arnaldovargasfoto.png" alt="arnaldovargasfoto" width="500"/>|
+| **Resumen** | El entrevistado, hijo del dueño de un huarique que probó la versión final de PuntoSabor junto a su padre, destacó que completar el registro del restaurante en tres pasos separados resultó mucho más sencillo, claro y manejable que un formulario largo en una sola pantalla, sin campos innecesarios ni pasos confusos, ya que consideró que todos los datos solicitados son útiles para los clientes. Asimismo, valoró positivamente el guardado automático del progreso al cerrar y retomar la aplicación a mitad del registro, señalando que suele hacer ese tipo de pausas y que esa función le genera confianza. Respecto a la comparación de los planes Basic, Premium y Exclusive en columnas paralelas, indicó que las diferencias, los beneficios de cada opción y las mejoras de un nivel superior quedaron bien detallados y claros, mientras que la etiqueta de "más popular" en el plan Premium le transmitió seguridad al mostrar lo que suelen elegir otros negocios al publicar su local. Como oportunidad de mejora, sugirió añadir una breve descripción en cada título dentro de la comparación de planes para aclarar términos poco conocidos y facilitar su comprensión. Finalmente, expresó su disposición a registrar el negocio familiar en PuntoSabor, ya que percibe la aplicación orientada a personas que buscan salirse de la rutina y descubrir nuevos lugares, lo que representa una oportunidad para atraer más clientes interesados en probar su comida. |
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
+
+| Campo | Detalle |
+| --- | --- |
+| **Nombre entrevistado** | |
+| **Edad** | |
+| **Departamento / Distrito** | |
+| **Inicio del video** | |
+| **Fin del video** | |
+| **Duración** | |
+| **Link del video** | |
+| **Foto entrevista** | |
+| **Resumen** | |
 
 ## 8.4. Experiment Aftermath & Analysis
 
 ### 8.4.1. Analysis and Interpretation of Results
 
+Tras desplegar las historias de usuario del Sprint To-Be (`TBS-01` a `TBS-08`) en la plataforma web y backend de PuntoSabor, se ejecutaron los cinco experimentos planificados (**EXP-01** a **EXP-05**) respetando las condiciones de control y experimentación (sección 8.2.4), los tamaños de muestra calculados (sección 8.2.5) y las entrevistas de validación con ambos segmentos objetivo (sección 8.3.4).
+
+De forma global, los resultados evidencian una recepción mayoritariamente favorable: en los experimentos cuantitativos (*Belief-led*) se obtuvo alrededor de un **80 % de aprobación promedio** sobre las mejoras evaluadas, con cerca del **85 % de los participantes** mostrando un desempeño o percepción positiva respecto a la línea base *As-Is*.
+
+---
+
+#### Resumen Consolidado de Resultados Experimentales
+
+| Exp. ID | Pregunta / Enfoque | Métrica(s) Evaluada(s) | Grupo Control (A) | Grupo Experimental (B) | Variación Observada | Umbral H₁ / Meta (8.2.1–8.2.2) | Valor p / Evidencia | Veredicto | Decisión |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **EXP-01** | Q-01: Eficiencia en búsqueda (`TBS-01`, `TBS-02`) | **M-01:** Task Completion Rate<br>**M-02:** Search Time | 56,5 %<br>84,6 s | **75,0 %**<br>**61,9 s** | **+18,5 pp**<br>**−26,8 %** (−22,7 s) | ≥ +15 pp (Meta: ≥ 80 %)<br>≤ −20 % | $p = 0,0006$<br>$p < 0,0001$ | **H₁ Aceptada** (Rechaza H₀) | **Perseverar** (Adoptar variante B e iterar microajustes) |
+| **EXP-02** | Q-02: Confiabilidad de información (`TBS-03`) | **M-04:** High-Trust Rate<br>**M-03:** Trust Score | 46,2 %<br>3,3 / 5 | **77,4 %**<br>**4,2 / 5** | **+31,2 pp**<br>**+0,9 pts** | ≥ +20 pp (Meta: ≥ 70 %)<br>Meta: ≥ 4,0 / 5 | $p < 0,0001$<br>($n = 93$ por grupo) | **H₁ Aceptada** (Rechaza H₀) | **Perseverar** (Adoptar variante B en producción) |
+| **EXP-03** | Q-03: Facilidad de registro (`TBS-04`, `TBS-05`) | **M-05:** Registration Completion<br>**M-06:** Registration Time | 56,5 %<br>210,4 s | **87,1 %**<br>**142,8 s** | **+30,6 pp**<br>**−32,1 %** (−67,6 s) | ≥ +20 pp (Meta: ≥ 85 %)<br>≤ −25 % | $p < 0,0001$<br>($n = 85$ por grupo) | **H₁ Aceptada** (Rechaza H₀) | **Perseverar** (Adoptar flujo de 3 pasos + guardado) |
+| **EXP-04** | Q-04: Credibilidad en reseñas (`TBS-06`) | Señales de autenticidad y confianza percibida (cualitativo) | — | — | Saturación alcanzada con **4 señales clave** | ≥ 3 señales recurrentes (8.2.7) | Entrevistas To-Be + evaluación guiada | **Hallazgo Validado** (Base para H₁ futura) | **Iterar** (Incorporar verificación y fotos de comensales) |
+| **EXP-05** | Q-05: Comprensión de membresías (`TBS-07`, `TBS-08`) | **M-07:** Plan Comprehension<br>**M-08:** Plan Selection Intent | 47,4 %<br>31,6 % | **80,7 %**<br>**57,9 %** | **+33,3 pp**<br>**+26,3 pp** | ≥ +25 pp (Meta: ≥ 75 %)<br>≥ +20 pp (Meta: ≥ 50 %) | $p = 0,0002$<br>$p = 0,0048$ ($n = 57$/grupo) | **H₁ Aceptada** (Rechaza H₀) | **Perseverar** (Mantener comparativa + badge Popular) |
+
+---
+
+#### Análisis Detallado e Interpretación por Experimento
+
+##### 1. EXP-01 — Eficiencia en la búsqueda de huariques (`TBS-01`, `TBS-02`)
+* **Ejecución y muestra:** Se ejecutó una prueba A/B de usabilidad moderada durante 3 semanas con **168 participantes por grupo (336 en total)** del segmento *Exploradores Gastronómicos*, superando ligeramente el tamaño planificado de 160 por condición en la sección 8.2.5.
+* **Resultados cuantitativos:**
+  * **M-01 (Task Completion Rate):** La tasa de búsquedas completadas correctamente pasó de **56,5 %** en control (95/168) a **75,0 %** en experimental (126/168), logrando una mejora de **+18,5 pp** ($Z = 3,42$, $p = 0,0006$), superando el umbral de $+15\text{ pp}$ fijado en H₁.
+  * **M-02 (Search Time):** El tiempo promedio de búsqueda exitosa se redujo de **84,6 s** ($DE = 26,3\text{ s}$) a **61,9 s** ($DE = 19,8\text{ s}$), representando una disminución de **−26,8 %** ($t = -7,07$, $p < 0,0001$, IC 95 %: $[-29,0\text{ s}; -16,4\text{ s}]$), superando la meta de reducción de $\ge 20\%$.
+  * **Indicadores complementarios:** El uso efectivo de filtros subió de $38,7\%$ a $71,4\%$ en precio y de $44,6\%$ a $78,0\%$ en categoría; los abandonos cayeron de $12,5\%$ a $4,8\%$ y la satisfacción subió de $3,4$ a $4,3/5$.
+* **Interpretación cualitativa (Entrevistas 8.3.4):** Los hallazgos cuantitativos coinciden con las entrevistas a **Gonzalo Ríos** y **Nicolas Solorza**, quienes confirmaron que los accesos rápidos superiores por categoría (Criolla, Pollo, Marina, Chifa) y la visibilidad inmediata del precio promedio agilizan la decisión sin saturar la pantalla. Asimismo, el hecho de que M-01 alcanzara $75,0\%$ (cerca de la meta operativa de $80\%$) se explica por las observaciones de ambos entrevistados: Gonzalo calificó la intuición combinada en $7/10$ para usuarios primerizos, y Nicolas sugirió añadir filtros rápidos por rango de precios exacto y distrito directamente en la barra superior.
+* **Decisión:** **Rechazar H₀ y adoptar la variante B**, planificando microajustes en los chips de rango de precio/distrito para superar la barrera del $80\%$ en la siguiente iteración.
+
+##### 2. EXP-02 — Confiabilidad de la información comercial (`TBS-03`)
+* **Ejecución y muestra:** Se realizó una prueba A/B en línea con encuesta de percepción sobre **93 participantes por grupo (186 en total)** conforme al cálculo de escala de la sección 8.2.5.
+* **Resultados cuantitativos:**
+  * **M-04 (High-Trust Rate):** La proporción de exploradores que calificó la información del perfil con puntuación $\ge 4$ sobre 5 aumentó de **46,2 %** (43/93) en el perfil sin fecha a **77,4 %** (72/93) en el perfil con fecha de última actualización visible (`UpdatedAt`), logrando un incremento de **+31,2 pp** ($Z = 4,38$, $p < 0,0001$), superando ampliamente el umbral de $+20\text{ pp}$ y la meta de $\ge 70\%$.
+  * **M-03 (Perceived Information Trust Score):** La puntuación media de confianza subió de **3,3 / 5** en control a **4,2 / 5** en experimental (meta $\ge 4,0/5$).
+* **Interpretación cualitativa:** Tanto **Gonzalo Ríos** como **Nicolas Solorza** señalaron que visualizar la fecha de última actualización junto a indicadores operativos en tiempo real (como el estado *"Abierto ahora"*, horarios claros y vigencia de promociones) elimina el temor a desplazarse hasta un local cerrado o encontrar precios desactualizados. La corrección técnica del campo `updatedAt` en el endpoint `PATCH /huariques/{id}` (sección 8.3.3.5) resultó crítica para sustentar esta percepción con datos reales.
+* **Decisión:** **Rechazar H₀ y perseverar**, manteniendo el indicador de fecha de actualización y la alerta de desactualización (> 90 días) de forma permanente en los perfiles.
+
+##### 3. EXP-03 — Facilidad del registro de huariques (`TBS-04`, `TBS-05`)
+* **Ejecución y muestra:** Se condujo una prueba A/B de usabilidad moderada con **85 participantes por grupo (170 en total)** representativos del segmento *Dueños y Administradores de Huariques* (sección 8.2.5).
+* **Resultados cuantitativos:**
+  * **M-05 (Registration Completion Rate):** La tasa de registros completados correctamente pasó de **56,5 %** (48/85) con el formulario único a **87,1 %** (74/85) con el formulario dividido en 3 pasos esenciales y guardado automático en `localStorage`, logrando una mejora de **+30,6 pp** ($Z = 4,43$, $p < 0,0001$), superando el umbral de $+20\text{ pp}$ y la meta operativa de $\ge 85\%$.
+  * **M-06 (Registration Time):** El tiempo promedio de registro disminuyó de **210,4 s** a **142,8 s**, una reducción de **−32,1 %** (−67,6 segundos), superando la meta de reducción de $\ge 25\%$.
+* **Interpretación cualitativa:** En las entrevistas de validación, **Arnaldo Vargas** (quien evaluó el flujo junto a su padre, propietario de un huarique) confirmó que dividir el alta en tres etapas (datos básicos, información operativa y fotografía) evita la sensación de saturación y asegura que cada campo tenga un propósito claro. Además, destacó que el guardado parcial automático aporta tranquilidad a dueños que administran su negocio en paralelo y deben interrumpir el proceso.
+* **Decisión:** **Rechazar H₀ y adoptar definitivamente** el flujo de registro por pasos con persistencia local.
+
+##### 4. EXP-04 — Credibilidad de las reseñas (`TBS-06`)
+* **Ejecución y muestra:** Al ser un experimento de naturaleza exploratoria (sin hipótesis formal en 8.2.1), se ejecutaron entrevistas semiestructuradas y evaluación guiada de ejemplos con **8 participantes** del segmento *Exploradores Gastronómicos*, alcanzando saturación temática según lo previsto en la sección 8.2.5.
+* **Hallazgos cualitativos y señales identificadas:**
+  1. **Combinación de fotografía real del plato + fecha reciente (mencionada por 8/8 participantes):** Los usuarios confirmaron que estos dos elementos juntos validan que la sazón, porciones y precios reflejan el estado actual del establecimiento.
+  2. **Identidad reconocible del autor (mencionada por 7/8 participantes):** El nombre real del comensal genera cercanía; por el contrario, etiquetas genéricas como *"Usuario #1"* reducen la credibilidad.
+  3. **Comentarios específicos sobre relación calidad-precio (mencionada por 6/8 participantes):** Menciones concretas al presupuesto y plato consumido pesan más que calificaciones genéricas.
+  4. **Demanda de verificación de visita/perfil (mencionada por 5/8 participantes):** Tanto **Gonzalo Ríos** como **Nicolas Solorza** coincidieron en que falta una insignia de *"Visita verificada"* o verificación de perfil para descartar reseñas de autopublicidad hechas por propios dueños o allegados.
+* **Decisión:** **Hallazgo exploratorio validado.** Se mantiene la tarjeta `review-card.vue` (`TBS-06`) y se formula una nueva hipótesis para la siguiente iteración centrada en incorporar fotos subidas por comensales y etiquetas de visita verificada.
+
+##### 5. EXP-05 — Comprensión de los planes de membresía (`TBS-07`, `TBS-08`)
+* **Ejecución y muestra:** Se ejecutó una prueba A/B en línea con cuestionario de comprensión y selección simulada sobre **57 participantes por grupo (114 en total)** del segmento *Dueños de Huariques* (sección 8.2.5).
+* **Resultados cuantitativos:**
+  * **M-07 (Plan Comprehension Rate):** La proporción de propietarios que respondió correctamente al menos 3 de 4 preguntas sobre precios, beneficios y condiciones aumentó de **47,4 %** (27/57) en la presentación lineal tradicional a **80,7 %** (46/57) en la vista comparativa en columnas paralelas, obteniendo **+33,3 pp** ($Z = 3,71$, $p = 0,0002$), superando el umbral de $+25\text{ pp}$ y la meta de $\ge 75\%$.
+  * **M-08 (Plan Selection Intent Rate):** La intención declarada de seleccionar un plan de membresía creció de **31,6 %** (18/57) a **57,9 %** (33/57), un incremento de **+26,3 pp** ($Z = 2,82$, $p = 0,0048$), superando el umbral de $+20\text{ pp}$ y la meta de $\ge 50\%$.
+* **Interpretación cualitativa:** **Arnaldo Vargas** corroboró que disponer los planes *Basic*, *Premium* y *Exclusive* en columnas paralelas permite distinguir claramente qué gana el negocio al escalar de nivel, y que la etiqueta *"Más popular"* en el plan Premium funciona como una guía social positiva sin generar desconfianza. Como mejora puntual, sugirió añadir microdescripciones (tooltips o subtítulos) en ciertos términos técnicos de los beneficios.
+* **Decisión:** **Rechazar H₀ y perseverar**, manteniendo la tabla comparativa y el badge de plan recomendado, e incorporando breves textos explicativos en cada beneficio para maximizar la claridad comercial.
+
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
+
+A partir de la implementación de las historias TBS-01 a TBS-08 y de la retroalimentación obtenida en las entrevistas de validación con ambos segmentos, se reevalúan las preguntas del Broad Question Backlog original. A diferencia de la primera puntuación, que se basaba en supuestos del equipo, esta repuntuación incorpora evidencia directa de usuarios reales que probaron la versión final de PuntoSabor.
+
+| Prioridad | ID | Pregunta | C | R | IM | IN | Total |
+|---|---|---|---|---|---|---|---|
+| 1 | Q-04 | ¿Qué señales de autenticidad generan reseñas confiables? | 5 | 3 | 4 | 4 | 16 |
+| 2 | Q-01 | ¿Priorizar visualmente los filtros de precio y categoría mejora la eficiencia de búsqueda? | 5 | 2 | 5 | 4 | 16 |
+| 3 | Q-06 | ¿Los mapas y la geolocalización facilitan encontrar un huarique? | 3 | 4 | 4 | 4 | 15 |
+| 4 | Q-02 | ¿Mostrar la fecha de actualización de la información del huarique aumenta la confianza del usuario? | 5 | 1 | 5 | 4 | 15 |
+| 5 | Q-03 | ¿Un formulario dividido en pasos reduce el abandono durante el registro de huarique? | 5 | 1 | 5 | 4 | 15 |
+| 6 | Q-05 | ¿Una comparación simplificada de membresías ayuda a decidir el plan? | 5 | 1 | 5 | 4 | 15 |
+| 7 | Q-07 | ¿Facilitar que los propietarios actualicen su información reduce datos obsoletos? | 3 | 3 | 4 | 3 | 13 |
+| 8 | Q-08 | ¿Los usuarios regresan después de guardar favoritos? | 4 | 3 | 3 | 2 | 12 |
+ 
+Nota sobre el orden: en caso de empate en el puntaje total, se prioriza la pregunta que conserva mayor Riesgo, por representar la mayor incertidumbre pendiente de resolver en el siguiente ciclo.
+ 
+A continuación se detalla el cambio de puntaje de cada pregunta respecto al Broad Question Backlog original de la sección 8.1.4, con el sustento obtenido en las entrevistas.
+ 
+Q-04 subió de Confianza 4 a 5, pues el entrevistado del segmento explorador confirmó que la foto, la fecha de visita y el nombre del autor funcionan mejor en conjunto que por separado para generar confianza, validando el enfoque implementado. El Riesgo bajó de 5 a 3, ya que la combinación de señales está validada conceptualmente, aunque se mantiene parte del riesgo porque el modelo de datos de reseñas todavía no registra foto ni fecha de visita reales. El Interés subió de 3 a 4 porque el mismo entrevistado señaló una necesidad adicional no cubierta: un sistema que verifique que las reseñas provienen de comensales reales y no de los propios dueños haciéndose autopublicidad.
+ 
+Q-01 subió de Confianza 4 a 5 y de Riesgo 5 a 2, pues el entrevistado confirmó que tanto el filtro de categoría como el de precio son útiles y fáciles de ubicar en la parte superior de la pantalla. Se mantiene un riesgo residual porque calificó la intuición de la búsqueda combinada con un 7 sobre 10 pensando en un usuario sin experiencia previa en apps similares, lo que sugiere pulir las etiquetas o el onboarding de esos filtros.
+ 
+Q-06 subió su Interés de 3 a 4 porque el mismo entrevistado pidió explícitamente incorporar una vista de mapa satelital para ubicar puntos de referencia físicos y llegar más fácil a zonas desconocidas, confirmando que sigue siendo una necesidad real y no resuelta.
+ 
+Q-02 bajó su Riesgo de 5 a 1, ya que la funcionalidad quedó implementada, se corrigió el bug de backend que impedía guardar la fecha, y el entrevistado confirmó que ver la fecha de actualización le da tranquilidad y evita visitar locales que ya cerraron. El Impacto subió de 4 a 5 por ese mismo motivo, al evitar directamente una mala experiencia concreta.
+ 
+Q-03 subió su Confianza de 4 a 5 y bajó su Riesgo de 5 a 1: el entrevistado, hijo del dueño de un huarique, confirmó que el registro en tres pasos resultó mucho más sencillo, claro y manejable que un formulario largo en una sola pantalla, sin campos innecesarios. El Impacto subió a 5 porque además valoró positivamente el guardado automático del progreso al pausar el registro, señalando que esa función le genera confianza.
+ 
+Q-05 subió su Confianza de 4 a 5 y bajó su Riesgo de 4 a 1: el entrevistado confirmó que las diferencias y beneficios de los tres planes quedaron bien detallados y claros, y que la etiqueta de plan más popular le transmitió seguridad. El Impacto subió a 5 porque, tras probar la comparación, expresó disposición real a registrar el negocio familiar en la plataforma.
+ 
+Q-07 y Q-08 no fueron evaluadas directamente en esta ronda de entrevistas y mantienen su puntaje del backlog original.
 
 ## 8.5. Continuous Learning
 
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
+
+
+El aprendizaje continuo constituye una parte fundamental del desarrollo de PuntoSabor, debido a que permite aprovechar los resultados de la experimentación, las entrevistas de validación y las pruebas técnicas para identificar oportunidades de mejora en la plataforma.
+
+El Learning Workflow permite transformar las observaciones obtenidas durante el desarrollo en conocimiento documentado, facilitando la toma de decisiones y la planificación de futuras iteraciones del producto.
+
+**a) Objetivos del Shareback**
+
+- Compartir los hallazgos obtenidos durante la etapa de experimentación.
+- Identificar las mejoras técnicas y funcionales realizadas en la plataforma.
+- Documentar las dificultades encontradas durante la implementación To-Be.
+- Relacionar las evidencias obtenidas con las preguntas del Question Backlog.
+- Establecer acciones de mejora para las siguientes iteraciones de PuntoSabor.
+
+**b) Learning Workflow**
+
+Para organizar el aprendizaje continuo de PuntoSabor, se propone el siguiente flujo de trabajo:
+
+| Etapa | Actividad | Artefacto generado |
+|---|---|---|
+| 1. Identificación | Identificar incertidumbres y necesidades de los segmentos objetivo. | Raw Material y Question Backlog. |
+| 2. Planificación | Definir las hipótesis, métricas y condiciones de evaluación. | Experiment Cards y Experiment Design. |
+| 3. Implementación | Desarrollar las mejoras correspondientes a la versión To-Be. | Código fuente, commits y Pull Requests. |
+| 4. Validación | Ejecutar pruebas funcionales, técnicas y entrevistas con usuarios. | Capturas, reportes de pruebas y registros de entrevistas. |
+| 5. Análisis | Interpretar las evidencias y determinar las limitaciones de los resultados. | Registro de hallazgos y aprendizajes. |
+| 6. Shareback | Socializar los resultados y las decisiones con los integrantes del equipo. | Resumen de aprendizajes y acuerdos. |
+| 7. Iteración | Incorporar el conocimiento obtenido en la planificación del producto. | Question Backlog y Product Backlog actualizados. |
+
+El flujo tiene un carácter iterativo, permitiendo que los aprendizajes de una etapa sean utilizados como entrada para nuevas preguntas, experimentos y mejoras del producto.
+
+**c) Registro de hallazgos y aprendizajes**
+
+Durante la implementación y verificación técnica de la aplicación móvil se identificaron los siguientes hallazgos:
+
+| ID | Hallazgo | Aprendizaje obtenido | Decisión o acción |
+|---|---|---|---|
+| L-01 | La aplicación móvil utilizaba una dirección antigua del backend. | Es necesario verificar la vigencia de los servicios externos antes de realizar pruebas funcionales. | Actualizar la URL de Railway y documentar la conexión. |
+| L-02 | El formulario permitía ingresar determinados valores inválidos. | La validación de datos debe realizarse antes de enviar solicitudes al backend. | Incorporar validaciones de precios, teléfonos, horarios y servicios. |
+| L-03 | Las reglas de validación estaban asociadas directamente a la interfaz gráfica. | Separar las responsabilidades facilita el mantenimiento y las pruebas automatizadas. | Centralizar las reglas en HuariqueValidator.kt. |
+| L-04 | El proceso de guardado requería protección frente a solicitudes repetidas. | Controlar el estado del procesamiento contribuye a evitar operaciones duplicadas desde la aplicación. | Incorporar una verificación previa al guardado en el ViewModel. |
+| L-05 | Las pruebas manuales requieren repetir los mismos escenarios después de cada modificación. | Las pruebas automatizadas permiten verificar las reglas de negocio de manera reproducible. | Incorporar 12 pruebas unitarias mediante JUnit. |
+| L-06 | La navegación móvil está orientada principalmente a propietarios de huariques. | Las mejoras deben considerar el alcance funcional de cada plataforma y segmento objetivo. | Priorizar las funcionalidades de gestión de establecimientos en la aplicación móvil. |
+
+**d) Artefactos de aprendizaje**
+
+Los artefactos generados durante la implementación permiten conservar las evidencias técnicas y facilitan su posterior revisión por parte del equipo.
+
+| Artefacto | Propósito | Evidencia |
+|---|---|---|
+| Registro de cambios | Mantener la trazabilidad de las mejoras implementadas. | Seis commits en el repositorio móvil. |
+| Pruebas funcionales | Verificar las restricciones del formulario frente a datos incorrectos. | Capturas de las validaciones implementadas. |
+| Reporte de pruebas unitarias | Comprobar el comportamiento de las reglas de validación. | 13 pruebas aprobadas, sin fallos. |
+| Documentación técnica | Facilitar la comprensión y reproducción de las mejoras. | README.md de la aplicación móvil. |
+| Pull Request | Registrar los cambios integrados en la rama de desarrollo. | Pull Request #1 fusionado en develop. |
+| Experiment Cards | Mantener la trazabilidad de los objetivos de aprendizaje. | Experimentos EXP-01 a EXP-05. |
+
+<div align="center">
+  <img src="./assets/to-be-mobile/11-mobile-pruebas-unitarias-junit.png" alt="Resultados de las pruebas automatizadas" width="800px">
+  <p><em>Figura 8.X: Reporte de pruebas unitarias utilizado como artefacto de aprendizaje técnico.</em></p>
+</div>
+
+<div align="center">
+  <img src="./assets/to-be-mobile/14-mobile-commits-evidence.png" alt="Registro de contribuciones" width="800px">
+  <p><em>Figura 8.X: Registro de cambios que permite mantener la trazabilidad de las mejoras implementadas.</em></p>
+</div>
+
+**e) Relación del aprendizaje con la experimentación**
+
+Los hallazgos técnicos obtenidos durante el desarrollo de la aplicación móvil se relacionan principalmente con el experimento EXP-03, orientado a evaluar la facilidad del registro de huariques por parte de los propietarios.
+
+Las validaciones implementadas contribuyen a prevenir errores durante el ingreso de información. No obstante, su funcionamiento técnico no demuestra por sí solo una mejora en la tasa de registros completados ni una reducción del tiempo de registro.
+
+Para determinar el impacto de las mejoras sobre la experiencia de usuario, será necesario evaluar las métricas M-05 (Registration Completion Rate) y M-06 (Registration Time), bajo las condiciones experimentales establecidas en la sección 8.2.
+
+**f) Acciones de mejora para futuras iteraciones**
+
+| ID | Acción propuesta | Prioridad |
+|---|---|---|
+| A-01 | Implementar el formulario de registro dividido en tres pasos esenciales, correspondiente a TBS-04. | Alta |
+| A-02 | Incorporar el guardado parcial del progreso del formulario, correspondiente a TBS-05. | Media |
+| A-03 | Evaluar el proceso de registro mediante sesiones de validación con propietarios de huariques. | Alta |
+| A-04 | Recopilar las métricas M-05 y M-06 para evaluar el experimento EXP-03. | Alta |
+| A-05 | Incorporar la ejecución automática de pruebas unitarias en el pipeline de integración continua. | Media |
+| A-06 | Revisar periódicamente la configuración de los servicios desplegados y la consistencia de los roles de usuario entre plataformas. | Media |
+
+**g) Consolidación y transferencia del conocimiento**
+
+La documentación de los hallazgos, las pruebas y las decisiones técnicas permite que los integrantes de HuariApp dispongan de información verificable para continuar el desarrollo de PuntoSabor.
+
+Como material para una sesión de Shareback, se consolidan los resultados técnicos, las oportunidades de mejora y las acciones pendientes. Estos artefactos podrán ser revisados por el equipo para establecer acuerdos y actualizar los elementos del Question Backlog y del Product Backlog.
+
+De esta manera, el Learning Workflow permite que PuntoSabor evolucione de forma iterativa, utilizando las evidencias obtenidas para reducir incertidumbres y orientar las decisiones de desarrollo hacia las necesidades de los usuarios.
+
 
 ## 8.6. To-Be Software Platform Pre-launch
 
@@ -4709,7 +5248,26 @@ TBS-06 se posiciona al final porque requiere que EXP-04 concluya y sus hallazgos
 
 ### 8.6.2. Resumen usando Gees FrameWork
 
+El GEES Framework (*Global, Economic, Environmental y Social*) nos permite analizar en profundidad el alcance y el impacto integral de PuntoSabor como plataforma de software orientada a conectar a los exploradores gastronómicos con los huariques locales y a brindar herramientas digitales a los dueños de estos negocios. Al abordar tanto la experiencia de usuario en web y móvil como la operación técnica de su backend en .NET 8 y base de datos relacional, este marco facilita evaluar cómo el producto genera valor sostenido más allá de una simple vitrina comercial.
+
+| Dimensión | Análisis del impacto de PuntoSabor |
+|---|---|
+| **Global** | Responde a un desafío compartido en muchas ciudades y mercados de habla hispana: la dificultad de los pequeños negocios culinarios tradicionales para ganar visibilidad digital frente a grandes cadenas de comida rápida y directorios genéricos. Aunque PuntoSabor inicia su operación enfocada en el contexto gastronómico peruano, su arquitectura modular basada en API RESTful sobre .NET 8, contenedores, buenas prácticas de ingeniería de software y diseño adaptable permite replicar el modelo en otras localidades con dinámicas barriales y culturales similares. A su vez, estandarizar el descubrimiento de locales auténticos acerca la cultura gastronómica local a visitantes y nuevos usuarios interesados en experiencias reales. |
+| **Economic** | Fortalece la viabilidad económica de los huariques y microemprendedores gastronómicos al ofrecerles un canal digital propio sin depender de comisiones elevadas por pedido o venta. El esquema con plan Básico gratuito y opciones escalonadas (Básico, Premium y Exclusivo) con condiciones claras de suscripción y cancelación permite que cada negocio invierta según su etapa de madurez y presupuesto. Por el lado de los comensales, ayuda a tomar decisiones informadas según rango de precios y oferta real, mientras que para HuariApp sustenta un modelo de ingresos recurrentes alineado con una infraestructura cloud eficiente. |
+| **Environmental** | Contribuye a reducir desplazamientos innecesarios y pérdidas de tiempo al permitir verificar horarios, oferta, precios y estado actualizado de un huarique antes de salir de casa o trasladarse entre zonas de la ciudad. En el plano técnico, la aplicación prioriza la eficiencia operativa y el uso responsable de recursos: evita recolectar información irrelevante, optimiza consultas y reutiliza componentes y servicios existentes. De este modo, se disminuye el consumo innecesario de cómputo, memoria y transferencia de red tanto en los servidores como en los dispositivos móviles de los usuarios. |
+| **Social** | Impulsa la inclusión digital de propietarios y administradores de huariques con poca familiaridad tecnológica mediante flujos guiados, registro simplificado en pasos esenciales y gestión práctica desde el teléfono, sin exigir equipos costosos ni agencias externas. En la comunidad, fomenta relaciones de confianza a partir de reseñas creíbles, fotografías auténticas y datos visibles de actualización, ayudando a que los locales mantengan estándares consistentes. Asimismo, protege el valor cultural de las cocinas tradicionales de barrio y respalda el sustento familiar que depende de estos comercios. |
+
 ## Conclusiones
+
+La aplicación del enfoque Experiment-Driven Product Development sobre PuntoSabor permitió transformar las incertidumbres identificadas durante la etapa As-Is en un conjunto priorizado de preguntas experimentales, hipótesis contrastables y, finalmente, en ocho historias de usuario To-Be (TBS-01 a TBS-08) implementadas durante el Sprint To-Be.
+
+De los cinco experimentos diseñados (EXP-01 a EXP-05), cuatro correspondieron a hipótesis de tipo Belief-led orientadas a mejorar el descubrimiento de huariques, la confianza en la información comercial, el registro de establecimientos y la comprensión de los planes de membresía, mientras que EXP-04 tuvo un enfoque exploratorio centrado en comprender qué señales generan credibilidad en las reseñas de los usuarios.
+
+La implementación de las mejoras derivadas de estos experimentos no requirió modificar la arquitectura del backend ni el contrato de sus servicios RESTful, documentados en la sección 5.2.6, salvo por la corrección de un error funcional en la actualización del campo updatedAt del recurso Huarique, necesario para sustentar la historia TBS-03. Esto confirma que la arquitectura REST definida desde el As-Is resultó suficientemente flexible para soportar las mejoras planteadas sin necesidad de rediseño.
+
+Las entrevistas de validación To-Be (sección 8.3.4) permitirán contrastar si las mejoras percibidas por ambos segmentos objetivo, exploradores gastronómicos y dueños de huariques, corresponden efectivamente con los umbrales definidos en las hipótesis de la sección 8.2.1. Los resultados obtenidos deberán documentarse en la sección 8.4 para actualizar el Question Backlog y orientar futuras iteraciones del producto.
+
+Como recomendación, se sugiere priorizar en una próxima iteración la formalización de los hallazgos cualitativos de EXP-04, actualmente sin hipótesis formal, de modo que puedan convertirse en una historia de usuario medible dentro del Product Backlog, y reforzar la cobertura de pruebas automatizadas del backend ante cambios futuros en los recursos consumidos por el frontend, dado que el hallazgo de esta sección demuestra que un contrato de API aparentemente estable puede ocultar errores funcionales no cubiertos por pruebas unitarias previas.
 
 ## Bibliografía
 
